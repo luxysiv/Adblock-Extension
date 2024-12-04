@@ -5,42 +5,57 @@ const scriptMap = {
   "vnexpress.net": "vnexpress.js",
   "youtube.com": "youtube.js",
   "phimnhanhz.com": "phimnhanh.js",
+  "24h.com.vn": "24h.js",
+  "tuoitre.vn": "tuoitre.js",
   "truyensex": {
+    // Multiple domains point to the same script
     domains: ["truyensex.moe", "truyensextv1.com"],
     script: "truyensex.js"
   }
 };
 
-// Function to inject script
-function injectScript(scriptPath) {
-  const script = document.createElement("script");
-  script.src = scriptPath;
-  script.type = "text/javascript";
-  script.async = false; // Ensure the script runs in order
-  document.documentElement.appendChild(script);
-  console.log(`Injected script: ${scriptPath}`);
-}
-
 // Get the current hostname
 const hostname = location.hostname;
 
-// Determine script to inject
+// Find the matching script for the current page
 let scriptToInject = null;
 
-for (const [key, value] of Object.entries(scriptMap)) {
-  if (typeof value === "string" && hostname === key) {
-    scriptToInject = value;
-    break; // Exit loop when match is found
-  } else if (typeof value === "object" && value.domains) {
-    if (value.domains.includes(hostname)) {
-      scriptToInject = value.script;
-      break; // Exit loop when match is found
+Object.keys(scriptMap).forEach((key) => {
+  const mapping = scriptMap[key];
+
+  if (typeof mapping === "string") {
+    // Single domain case
+    if (hostname.includes(key)) {
+      scriptToInject = mapping;
+    }
+  } else if (typeof mapping === "object" && mapping.domains) {
+    // Multiple domains case
+    if (mapping.domains.some((domain) => hostname.includes(domain))) {
+      scriptToInject = mapping.script;
     }
   }
-}
+});
 
-// Inject the script if a match is found
+// Inject the matching script if found
 if (scriptToInject) {
   const scriptPath = chrome.runtime.getURL(`scripts/${scriptToInject}`);
-  injectScript(scriptPath);
+
+  // Create and inject the script
+  const script = document.createElement("script");
+  script.src = scriptPath;
+  script.type = "text/javascript";
+  script.async = false; // Ensure script runs in order
+  document.documentElement.appendChild(script);
+  
+  console.log(`Injected script: ${scriptPath} for host: ${hostname}`);
+} else {
+  // If there is no separate script, run cosmetic.js
+  const scriptPath = chrome.runtime.getURL("scripts/cosmetic.js");
+  const script = document.createElement("script");
+  script.src = scriptPath;
+  script.type = "text/javascript";
+  script.async = false;
+  document.documentElement.appendChild(script);
+
+  console.log("Injected cosmetic.js for host: " + hostname);
 }
