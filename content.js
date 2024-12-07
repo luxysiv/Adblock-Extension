@@ -1,17 +1,13 @@
 // Mapping between hostname and script paths
 const scriptMap = {
-  "phimmoichilltv.net": "phimmoichill.js",
+  "phimmoichill": "phimmoichill.js",
   "bongdaplus.vn": "bongdaplus.js",
   "vnexpress.net": "vnexpress.js",
   "youtube.com": "youtube.js",
   "phimnhanhz.com": "phimnhanh.js",
   "24h.com.vn": "24h.js",
   "tuoitre.vn": "tuoitre.js",
-  "truyensex": {
-    // Multiple domains point to the same script
-    domains: ["truyensex.moe", "truyensextv1.com"],
-    script: "truyensex.js"
-  }
+  "truyensex": "truyensex.js"
 };
 
 // Get the current hostname
