@@ -27,32 +27,19 @@ jobs:
         crx pack ./ -o ./$FILENAME
         echo "FILENAME=$FILENAME" >> $GITHUB_ENV
 
-    - name: Send .crx via Telegram Bot using github-script
-      uses: actions/github-script@main
-      with:
-        script: |
-          const fs = require('fs');
-          const FormData = require('form-data');
-          const axios = require('axios');
-
-          const botToken = process.env.BOT_TOKEN;
-          const chatId = process.env.CHAT_ID;
-          const filePath = process.env.FILENAME;
-
-          // Prepare form data
-          const form = new FormData();
-          form.append('chat_id', chatId);
-          form.append('document', fs.createReadStream(filePath));
-
-          // Send POST request to Telegram API
-          axios.post(`https://api.telegram.org/bot${botToken}/sendDocument`, form, {
-            headers: form.getHeaders(),
-          }).then(response => {
-            console.log('File sent successfully:', response.data);
-          }).catch(error => {
-            console.error('Error sending file:', error.response?.data || error.message);
-          });
+    - name: Send .crx via Telegram Bot
       env:
         BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
         CHAT_ID: ${{ secrets.CHAT_ID }}
-        FILENAME: ${{ env.FILENAME }}
+      run: |
+        curl -F "chat_id=$CHAT_ID" \
+             -F "document=@${{ env.FILENAME }}" \
+             "https://api.telegram.org/bot$BOT_TOKEN/sendDocument"
+
+    - name: Delete workflow runs
+      uses: Mattraks/delete-workflow-runs@v2
+      with:
+        token: ${{ github.token }}
+        repository: ${{ github.repository }}
+        retain_days: 0
+        keep_minimum_runs: 1
