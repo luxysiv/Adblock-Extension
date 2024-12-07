@@ -4,7 +4,7 @@ const scriptMap = {
   "bongdaplus.vn": "bongdaplus.js",
   "vnexpress.net": "vnexpress.js",
   "youtube.com": "youtube.js",
-  //"phimnhanhz.com": "phimnhanh.js",
+  "phimnhanh": "phimnhanh.js",
   "24h.com.vn": "24h.js",
   "tuoitre.vn": "tuoitre.js",
   "truyensex": "truyensex.js"
