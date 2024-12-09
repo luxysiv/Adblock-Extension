@@ -8,10 +8,10 @@ const scriptMap = {
   "24h.com.vn": "24h.js",
   "tuoitre.vn": "tuoitre.js",
   "truyensex": "truyensex.js",
-  "bongdalau": {
+  "xembongdalau": {
     // Multiple domains point to the same script
     domains: ["thapcam", "vebo", "90phut", "xoilac", "banhkhuc"],
-    script: "thapcam.js"
+    script: "xembongdalau.js"
   }
 };
 
