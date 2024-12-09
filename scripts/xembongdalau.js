@@ -5,7 +5,8 @@ const selectors = [
   ".active.bg-overlay",
   '[id*="partner"]',
   '[src*="images/dt"][src$=".gif"]',
-  '[href^="/go"]'
+  '[href^="/go"]',
+  '[href*="mailto:ads"]'
 ];
 
 // The function removes elements by selector 
