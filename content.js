@@ -8,10 +8,10 @@ const scriptMap = {
   "24h.com.vn": "24h.js",
   "tuoitre.vn": "tuoitre.js",
   "truyensex": "truyensex.js",
-  "xembongdalau": {
+  "bongdalau": {
     // Multiple domains point to the same script
-    domains: ["thapcam", "vebo"],
-    script: "xembongdalau.js"
+    domains: ["thapcam", "vebo", "90phut", "xoilac", "banhkhuc"],
+    script: "thapcam.js"
   }
 };
 
@@ -47,7 +47,6 @@ if (scriptToInject) {
   script.type = "text/javascript";
   script.async = false; // Ensure script runs in order
   document.documentElement.appendChild(script);
-  
 } else {
   // If there is no separate script, run cosmetic.js
   const scriptPath = chrome.runtime.getURL("scripts/cosmetic.js");
