@@ -9,10 +9,10 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v3
+      uses: actions/checkout@main
 
     - name: Set up Node.js
-      uses: actions/setup-node@v3
+      uses: actions/setup-node@main
       with:
         node-version: '20'
 
@@ -26,13 +26,21 @@ jobs:
         crx pack ./ -o ./$FILENAME
         echo "FILENAME=$FILENAME" >> $GITHUB_ENV
 
+    - name: Get latest commit message
+      run: |
+        COMMIT_MESSAGE=$(git log -1 --pretty=%B)
+        echo "COMMIT_MESSAGE=$COMMIT_MESSAGE" >> $GITHUB_ENV
+
     - name: Send .crx via Telegram Bot
       env:
         BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
         CHAT_ID: ${{ secrets.CHAT_ID }}
+        FILENAME: ${{ env.FILENAME }}
+        COMMIT_MESSAGE: ${{ env.COMMIT_MESSAGE }}
       run: |
         curl -F "chat_id=$CHAT_ID" \
-             -F "document=@${{ env.FILENAME }}" \
+             -F "document=@$FILENAME" \
+             -F "caption=Build Info:\nCommit Message: $COMMIT_MESSAGE" \
              "https://api.telegram.org/bot$BOT_TOKEN/sendDocument"
 
     - name: Delete workflow runs
