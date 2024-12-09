@@ -11,7 +11,7 @@ const scriptMap = {
   "xembongdalau": {
     // Multiple domains point to the same script
     domains: ["thapcam", "vebo"],
-    script: "thapcam.js"
+    script: "xembongdalau.js"
   }
 };
 
