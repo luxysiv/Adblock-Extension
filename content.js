@@ -7,7 +7,8 @@ const scriptMap = {
   "phimnhanh": "phimnhanh.js",
   "24h.com.vn": "24h.js",
   "tuoitre.vn": "tuoitre.js",
-  "truyensex": "truyensex.js"
+  "truyensex": "truyensex.js",
+  "thapcam": "thapcam.js"
 };
 
 // Get the current hostname
