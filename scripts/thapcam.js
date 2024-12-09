@@ -1,6 +1,7 @@
 // List of selectors to be removed 
 const selectors = [
   ".modal",
+  ".ft-box.for-mobile.mmo-fixbot.mmo",
   ".active.bg-overlay",
   '[id*="partner"]',
   '[src*="images/dt"][src$=".gif"]',
