@@ -5,8 +5,11 @@ const selectors = [
   ".active.bg-overlay",
   '[id*="partner"]',
   '[src*="images/dt"][src$=".gif"]',
+  '[src*="wp-content/uploads"][src$=".gif"]',
   '[href^="/go"]',
-  '[href*="mailto:ads"]'
+  '[href*="mailto:ads"]',
+  '[class*="modal-"].show', // Add dynamic selector to modal
+  'div[class*="inner"]' // Target any layer containing "inner"
 ];
 
 // The function removes elements by selector 
