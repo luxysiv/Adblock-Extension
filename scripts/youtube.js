@@ -1,6 +1,4 @@
 const cssSelectors = [
-    '.html5-video-player.ad-showing',
-    '.html5-video-player.ad-interrupting',
     '.video-ads.ytp-ad-module',
     '.ytp-ad-overlay-container',
     'ytd-ad-slot-renderer',
