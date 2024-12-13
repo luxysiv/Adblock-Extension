@@ -16,6 +16,19 @@ jobs:
       with:
         node-version: '20'
 
+    - name: Restore .pem from cache
+      id: pem-cache
+      uses: actions/cache@main
+      with:
+        path: my-extension.pem
+        key: pem-key
+
+    - name: Generate .pem if not exists
+      run: |
+        if [ ! -f "my-extension.pem" ]; then
+          openssl genrsa -out my-extension.pem 2048
+        fi
+
     - name: Install dependencies
       run: |
         npm install -g crx
@@ -23,8 +36,15 @@ jobs:
     - name: Package the Chrome Extension
       run: |
         FILENAME="Adblock-Extension-v${GITHUB_SHA::7}.crx"
-        crx pack ./ -o ./$FILENAME
+        crx pack ./ -o ./$FILENAME -p my-extension.pem
         echo "FILENAME=$FILENAME" >> $GITHUB_ENV
+
+    - name: Save .pem to cache
+      if: steps.pem-cache.outputs.cache-hit != 'true'
+      uses: actions/cache@v3
+      with:
+        path: my-extension.pem
+        key: pem-key
 
     - name: Get latest commit message
       run: |
