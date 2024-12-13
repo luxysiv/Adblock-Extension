@@ -15,19 +15,14 @@ const cssSelectors = [
     'ad-slot-renderer',
     '.yt-playability-error-supported-renderers',
     'tp-yt-paper-dialog:has(#feedback.ytd-enforcement-message-view-model)',
-    'ytd-reel-video-renderer:has(.ytd-ad-slot-renderer)' // Xử lý quảng cáo trong Shorts
+    'ytd-reel-video-renderer:has(.ytd-ad-slot-renderer)' // Handling ads in Shorts 
 ];
 
 const skipButtonSelectors = [
     '.ytp-ad-skip-button', '.ytp-ad-skip-button-modern', '.ytp-ad-skip-button-container'
 ];
 
-let videoId = null;
-let isSwitchedToEmbed = false;
-let isAllowPauseVideo = false;
-let allowPauseVideoTimeoutId = 0;
 let video = null;
-let fineScrubbing = null;
 
 // Inject CSS to hide ad elements
 function injectCSS() {
@@ -52,11 +47,6 @@ function checkAndHandleAds() {
             video.currentTime = video.duration || 9999; // Skip ad by fast-forwarding
             if (skipButton) skipButton.click(); // Click "Skip Ad" button if present
         }
-
-        if (video) {
-            video.addEventListener('pause', handlePauseVideo);
-            video.addEventListener('mouseup', allowPauseVideo);
-        }
     }
 
     // Remove ads in Shorts
@@ -74,57 +64,7 @@ function checkAndHandleAds() {
     const adBlockerWarningInner = document.querySelector('.yt-playability-error-supported-renderers');
     if (adBlockerWarningInner) {
         adBlockerWarningInner.remove();
-        if (!isSwitchedToEmbed) {
-            console.log("Switching to embed mode due to adblocker warnings");
-            updateEmbed();
-            isSwitchedToEmbed = true;
-        }
     }
-}
-
-// Update to embedded mode
-function updateEmbed() {
-    const videoId = new URLSearchParams(window.location.search).get('v');
-    if (videoId) {
-        const iframe = document.createElement('iframe');
-        iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
-        iframe.classList.add('youtube-main-embed-video');
-        iframe.width = '100%';
-        iframe.style.height = '400px';
-        iframe.frameBorder = '0';
-        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-        iframe.allowFullscreen = true;
-
-        const videoContainer = document.querySelector('#player');
-        if (videoContainer) {
-            videoContainer.innerHTML = '';
-            videoContainer.appendChild(iframe);
-        }
-    }
-}
-
-// Allow temporary pause control
-function allowPauseVideo() {
-    isAllowPauseVideo = true;
-    clearTimeout(allowPauseVideoTimeoutId);
-    allowPauseVideoTimeoutId = setTimeout(disallowPauseVideo, 500);
-}
-
-// Disallow pause control
-function disallowPauseVideo() {
-    isAllowPauseVideo = false;
-    clearTimeout(allowPauseVideoTimeoutId);
-}
-
-// Handle video pause
-function handlePauseVideo() {
-    if (isAllowPauseVideo) {
-        disallowPauseVideo();
-        return;
-    }
-    if (document.hidden) return;
-    if (fineScrubbing?.checkVisibility()) return;
-    if (video && video.duration - video.currentTime > 0.1) video.play();
 }
 
 // Observe changes in the DOM to detect ads
@@ -138,12 +78,10 @@ initObserver(); // Start observer
 // Add event listeners for key controls
 function handleGlobalKeyDownKeyUp(event) {
     if (document.activeElement?.matches('input, textarea, select')) return;
-    if (event.type === 'keydown' && ['KeyK', 'MediaPlayPause'].includes(event.code)) {
-        allowPauseVideo();
-    } else if (event.type === 'keyup' && event.code === 'Space') {
-        allowPauseVideo();
+    // Allow pause/play via Spacebar or MediaPlayPause keys
+    if (event.type === 'keydown' && ['KeyK', 'MediaPlayPause', 'Space'].includes(event.code)) {
+        if (video) video.pause(); // Allow user to pause
     }
 }
 
 window.addEventListener('keydown', handleGlobalKeyDownKeyUp);
-window.addEventListener('keyup', handleGlobalKeyDownKeyUp);
