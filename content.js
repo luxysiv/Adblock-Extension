@@ -10,7 +10,11 @@ const scriptMap = {
   "truyensex": "truyensex.js",
   "animevietsub" :"animevietsub.js",
   "phimmoi.": "phimmoi.js",
-  "tvphim":"tvphim.js",
+  "tvphim": "tvphim.js",
+  "hoathinh3d": {
+    domains: ["hh3d", "phimhoathinh3d"],
+    script: "hh3d.js"
+  },
   "xembongdalau": {
     // Multiple domains point to the same script
     domains: ["thapcam", "vebo", "90phut", "xoilac", "banhkhuc"],
