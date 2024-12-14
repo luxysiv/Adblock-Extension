@@ -1,6 +1,14 @@
 // List of selectors to be removed 
 const selectors = [
-  '[href*="javascript:hide_catfish()"]'
+  '[href*="javascript:hide_catfish()"]',
+  '[href*="utm_medium=topbanner"]',
+  '[class*="mb_catfix_adv"]',
+  '[class*="mobile-catfixx"]',
+  '[id*="hide_catfix"]',
+  '[class*="mobile-catfish-top"]',
+  '[class*="header-ads-mobile"]',
+  '[class*="Ads home_ads"]',
+  '[class*="ads-300"]'
 ]
 
 // The function removes elements by selector 
