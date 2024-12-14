@@ -1,6 +1,7 @@
 // List of selectors to be removed 
 const selectors = [
   '[href*="javascript:hide_catfish()"]'
+]
 
 // The function removes elements by selector 
 function removeElements() {
