@@ -31,14 +31,57 @@
       {
         "id": "default_rules",
         "enabled": true,
-        "path": "rules.json"
+        "path": "rule_resources/rules.json"
       }
     ]
   },
   "web_accessible_resources": [
     {
       "resources": [
-        "scripts/*.js" 
+        "scripts/*.js" ,
+        "rule_resources/redirects/1x1.gif",
+        "rule_resources/redirects/2x2.png",
+        "rule_resources/redirects/32x32.png",
+        "rule_resources/redirects/3x2.png",
+        "rule_resources/redirects/amazon_ads.js",
+        "rule_resources/redirects/amazon_apstag.js",
+        "rule_resources/redirects/ampproject_v0.js",
+        "rule_resources/redirects/chartbeat.js",
+        "rule_resources/redirects/click2load.html",
+        "rule_resources/redirects/doubleclick_instream_ad_status.js",
+        "rule_resources/redirects/empty",
+        "rule_resources/redirects/fingerprint2.js",
+        "rule_resources/redirects/fingerprint3.js",
+        "rule_resources/redirects/google-analytics_analytics.js",
+        "rule_resources/redirects/google-analytics_cx_api.js",
+        "rule_resources/redirects/google-analytics_ga.js",
+        "rule_resources/redirects/google-analytics_inpage_linkid.js",
+        "rule_resources/redirects/google-ima.js",
+        "rule_resources/redirects/googlesyndication_adsbygoogle.js",
+        "rule_resources/redirects/googletagservices_gpt.js",
+        "rule_resources/redirects/hd-main.js",
+        "rule_resources/redirects/nobab.js",
+        "rule_resources/redirects/nobab2.js",
+        "rule_resources/redirects/noeval-silent.js",
+        "rule_resources/redirects/noeval.js",
+        "rule_resources/redirects/nofab.js",
+        "rule_resources/redirects/noop-0.1s.mp3",
+        "rule_resources/redirects/noop-0.5s.mp3",
+        "rule_resources/redirects/noop-1s.mp4",
+        "rule_resources/redirects/noop-vast2.xml",
+        "rule_resources/redirects/noop-vast3.xml",
+        "rule_resources/redirects/noop-vast4.xml",
+        "rule_resources/redirects/noop-vmap1.xml",
+        "rule_resources/redirects/noop.css",
+        "rule_resources/redirects/noop.html",
+        "rule_resources/redirects/noop.js",
+        "rule_resources/redirects/noop.json",
+        "rule_resources/redirects/noop.txt",
+        "rule_resources/redirects/outbrain-widget.js",
+        "rule_resources/redirects/popads-dummy.js",
+        "rule_resources/redirects/popads.js",
+        "rule_resources/redirects/prebid-ads.js",
+        "rule_resources/redirects/scorecardresearch_beacon.js"
       ],
       "matches": ["<all_urls>"]
     }
