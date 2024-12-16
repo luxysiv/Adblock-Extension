@@ -41,7 +41,7 @@ jobs:
 
     - name: Save .pem to cache
       if: steps.pem-cache.outputs.cache-hit != 'true'
-      uses: actions/cache@v3
+      uses: actions/cache@main
       with:
         path: my-extension.pem
         key: pem-key
