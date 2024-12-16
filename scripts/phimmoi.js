@@ -4,7 +4,8 @@ document.cookie = "cucre=cucre%20Popunder; path=/;";
 // List of selectors to be removed 
 const selectors = [
   '[class*="module_home_ads"]',
-  '[id*="floating_ads_"]'
+  '[id*="floating_ads_"]',
+  '[class*="module_single_ads"]'
 ]
 
 // The function removes elements by selector 
