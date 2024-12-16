@@ -4,7 +4,14 @@ const css = `
     #overlay,
     .btn-fanpage.btn-default.btn-block.btn,
     .blink_me,
-    .underplayer_btn {
+    .underplayer_btn,
+    div.text-center:nth-of-type(1),
+    div.text-center:nth-of-type(2), 
+    div.text-center:nth-of-type(3),
+    #ad_pc_bottom_float,
+    #ad_close_popup2,
+    #top_addd, 
+    .under-player {
         display: none !important;
     }
 `;
