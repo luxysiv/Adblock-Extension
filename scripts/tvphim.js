@@ -1,7 +1,8 @@
 // List of selectors to be removed 
 const selectors = [
   '[src*="/ads/"][src$=".gif"]',
-  '[id*="floating_ads_"]'
+  '[id*="floating_ads_"]',
+  '[class*="banner-ads"]'
 ]
 
 // The function removes elements by selector 
