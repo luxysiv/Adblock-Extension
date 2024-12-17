@@ -1,24 +1,26 @@
 // Set a cookie with the key 'cucre%20Popunder' to prevent popup ads
 document.cookie = "cucre=cucre%20Popunder; path=/;";
 
-// List of selectors to be removed 
+// List of selectors to be hidden
 const selectors = [
   '[class*="module_home_ads"]',
   '[id*="floating_ads_"]',
   '[class*="module_single_ads"]'
-]
+];
 
-// The function removes elements by selector 
-function removeElements() {
+// The function hides elements by selector
+function hideElements() {
   selectors.forEach(selector => {
-    document.querySelectorAll(selector).forEach(el => el.remove());
+    document.querySelectorAll(selector).forEach(el => {
+      el.style.display = "none"; // Hide element
+    });
   });
 }
 
-// DOM monitoring initialization function 
+// DOM monitoring initialization function
 function observeDOM() {
   const observer = new MutationObserver(() => {
-    removeElements();
+    hideElements(); // Hide elements whenever the DOM changes
   });
 
   observer.observe(document.body, {
@@ -27,21 +29,13 @@ function observeDOM() {
   });
 }
 
-// Set up continuous inspection with setInterval 
-function startIntervalCleaner() {
-  setInterval(() => {
-    removeElements();
-  }, 500); // Run every 500ms 
-}
-
-// Make sure the script runs smoothly across all states 
+// Make sure the script runs smoothly across all states
 function initCleaner() {
-  removeElements();  // Immediately remove the elements that already exist 
-  observeDOM();      // DOM change tracking 
-  startIntervalCleaner(); // Ensure continuous removal 
+  hideElements();  // Immediately hide the elements that already exist
+  observeDOM();    // Start observing DOM changes
 }
 
-// Launch of script 
+// Launch of script
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", initCleaner);
 } else {
