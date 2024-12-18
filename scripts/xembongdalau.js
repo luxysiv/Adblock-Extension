@@ -29,25 +29,12 @@ function observeDOM() {
     childList: true,
     subtree: true
   });
-}
-
-// Set up continuous inspection with setInterval 
-function startIntervalCleaner() {
-  setInterval(() => {
-    removeElements();
-  }, 500); // Run every 500ms 
-}
-
-// Make sure the script runs smoothly across all states 
-function initCleaner() {
-  removeElements();  // Immediately remove the elements that already exist 
-  observeDOM();      // DOM change tracking 
-  startIntervalCleaner(); // Ensure continuous removal 
+  removeElements();
 }
 
 // Launch of script 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initCleaner);
+  document.addEventListener("DOMContentLoaded", observeDOM);
 } else {
-  initCleaner();
+  observeDOM();
 }
