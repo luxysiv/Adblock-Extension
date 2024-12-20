@@ -2,7 +2,8 @@
 const selectors = [
   '[src*="/ads/"][src$=".gif"]',
   '[id*="floating_ads_"]',
-  '[class*="banner-ads"]'
+  '[class*="banner-ads"]',
+  '[id*="adsmessage"]'
 ]
 
 // The function removes elements by selector 
@@ -24,18 +25,10 @@ function observeDOM() {
   });
 }
 
-// Set up continuous inspection with setInterval 
-function startIntervalCleaner() {
-  setInterval(() => {
-    removeElements();
-  }, 500); // Run every 500ms 
-}
-
 // Make sure the script runs smoothly across all states 
 function initCleaner() {
   removeElements();  // Immediately remove the elements that already exist 
   observeDOM();      // DOM change tracking 
-  startIntervalCleaner(); // Ensure continuous removal 
 }
 
 // Launch of script 
