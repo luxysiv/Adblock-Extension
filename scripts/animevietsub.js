@@ -35,7 +35,7 @@ const selectors = [
   '[class*="Ads ads_player"]',
   '[id*="invideo_wrapper"]',
   '[class*="Adv ad-center-header"],
-  '[class*="pc-catfixx"]
+  '[class*="pc-catfixx"]'
 ];
 
 // The function removes elements by selector
