@@ -1,23 +1,3 @@
-// Inject CSS to hide ad elements
-const css = `
-    .ads,
-    .closecf,
-    .adsv2,
-    #box_ads,
-    #catfish,
-    #header_ads,
-    .banner-ads-cs,
-    .ads_player.Ads,
-    #invideo_wrapper {
-        display: none !important;
-    }
-`;
-
-// Add the defined CSS to the document
-const style = document.createElement('style');
-style.textContent = css;
-document.documentElement.appendChild(style);
-
 // List of selectors to be removed
 const selectors = [
   '[href*="javascript:hide_catfish()"]',
@@ -38,17 +18,19 @@ const selectors = [
   '[class*="pc-catfixx"]'
 ];
 
-// The function removes elements by selector
-function removeElements() {
+// The function hides elements by selector
+function hideElements() {
   selectors.forEach(selector => {
-    document.querySelectorAll(selector).forEach(el => el.remove());
+    document.querySelectorAll(selector).forEach(el => {
+      el.style.display = "none"; // Hide element
+    });
   });
 }
 
 // DOM monitoring initialization function
 function observeDOM() {
   const observer = new MutationObserver(() => {
-    removeElements();
+    hideElements();
   });
 
   observer.observe(document.body, {
@@ -59,7 +41,7 @@ function observeDOM() {
 
 // Make sure the script runs smoothly across all states
 function initCleaner() {
-  removeElements();  // Immediately remove the elements that already exist 
+  hideElements();  // Immediately remove the elements that already exist 
   observeDOM();      // DOM change tracking
 }
 
