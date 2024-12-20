@@ -34,7 +34,7 @@ const selectors = [
   '[class*="Ads bellow_ads_player"]',
   '[class*="Ads ads_player"]',
   '[id*="invideo_wrapper"]',
-  '[class*="Adv ad-center-header"],
+  '[class*="Adv ad-center-header"]',
   '[class*="pc-catfixx"]'
 ];
 
