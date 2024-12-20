@@ -24,14 +24,17 @@ const selectors = [
   '[href*="utm_medium=topbanner"]',
   '[class*="mb_catfix_adv"]',
   '[class*="mobile-catfixx"]',
+  '[class*="pc-catfixx"]',
   '[id*="hide_catfix"]',
+  '[class*="pc_catfix_adv"]',
   '[class*="mobile-catfish-top"]',
   '[class*="header-ads-mobile"]',
   '[class*="Ads home_ads"]',
   '[class*="ads-300"]',
   '[class*="Ads bellow_ads_player"]',
   '[class*="Ads ads_player"]',
-  '[id*="invideo_wrapper"]'
+  '[id*="invideo_wrapper"]',
+  '[class*="Adv ad-center-header"]
 ];
 
 // The function removes elements by selector
