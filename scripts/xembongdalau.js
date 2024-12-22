@@ -24,8 +24,9 @@ const hideDynamicElements = () => {
   document.head.appendChild(style);
 };
 
-// Hide elements after 0.5 seconds and on cache reload
+// Hide elements after 0.5,1 second and on cache reload
 setTimeout(hideDynamicElements, 500);
+setTimeout(hideDynamicElements, 1000);
 window.addEventListener('pageshow', (event) => {
   if (event.persisted) hideDynamicElements();
 });
