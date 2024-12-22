@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "AdBlock Extension",
-  "version": "1.5",
-  "description": "Blocks ads dynamically based on domain.",
+  "version": "2.0",
+  "description": "Blocks ads dynamically based on domain & hide elements immediately.",
   "author": "luxysiv",
   "permissions": [
     "declarativeNetRequest",
