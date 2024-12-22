@@ -1,6 +1,6 @@
-// Add CSS to instantly hide static elements
-const immediateStyle = document.createElement("style");
-immediateStyle.textContent = `
+// Add CSS to hide elements (static and dynamic)
+const style = document.createElement("style");
+style.textContent = `
   [class*="bbURL"],
   [class="bbColor"],
   [id*="partner"],
@@ -17,31 +17,15 @@ immediateStyle.textContent = `
     display: none !important;
   }
 `;
-document.head.appendChild(immediateStyle);
+document.head.appendChild(style);
 
-// Check and add hidden CSS after loading or from cache
+// Ensure dynamic elements are hidden after loading or from cache
 const hideDynamicElements = () => {
-  const delayedStyle = document.createElement("style");
-  delayedStyle.textContent = `
-    [href^="/go"],
-    div[class="mmo for-mobile"],
-    div[class="mmo mmo-fixbot for-mobile ft-box"],
-    div[class*="bg-overlay active"],
-    div[class*="modal"],
-    [class*="modal-"].show,
-    div[class*="inner"] {
-      display: none !important;
-    }
-  `;
-  document.head.appendChild(delayedStyle);
+  document.head.appendChild(style);
 };
 
-// Callback after 0.5 seconds to hide dynamic element
+// Hide elements after 0.5 seconds and on cache reload
 setTimeout(hideDynamicElements, 500);
-
-// Handling reloads from cache
 window.addEventListener('pageshow', (event) => {
-  if (event.persisted) {
-    hideDynamicElements();
-  }
+  if (event.persisted) hideDynamicElements();
 });
