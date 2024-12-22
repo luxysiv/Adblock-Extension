@@ -1,40 +1,50 @@
-// List of selectors to be removed
-const selectors = [
-  '[data-testid*="ad-unit"]'
-];
+// Selector to hide elements (declared once)
+const selectorsToHide = '[data-testid*="ad-unit"]';
 
-// The function hides elements by selector
-function hideElements() {
-  selectors.forEach(selector => {
-    document.querySelectorAll(selector).forEach(el => {
-      el.style.display = "none"; // Hide element
+// Add CSS to hide immediately
+const style = document.createElement('style');
+style.textContent = `
+  ${selectorsToHide} {
+    display: none !important;
+  }
+`;
+document.head.appendChild(style);
+
+// MutationObserver constructor
+const initObserver = () => {
+  const observer = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+      if (mutation.type === 'childList') {
+        mutation.addedNodes.forEach((node) => {
+          if (node.nodeType === 1 && node.matches?.(selectorsToHide)) {
+            node.style.display = 'none';
+          }
+        });
+      }
     });
   });
-}
 
-// DOM monitoring initialization function
-function observeDOM() {
-  const observer = new MutationObserver(() => {
-    hideElements();
-  });
+  // Observe when the body is ready
+  if (document.body) {
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+};
 
-  observer.observe(document.body, {
-    childList: true,
-    subtree: true
-  });
+// Make sure your body is ready before running
+const ensureBodyReady = () => {
+  if (document.body) {
+    initObserver();
+  } else if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initObserver);
+  }
+};
 
-  console.log("MutationObserver is now observing DOM changes...");
-}
+// Handle pageshow event (when page reloads from cache)
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) {
+    ensureBodyReady();
+  }
+});
 
-// Make sure the script runs smoothly across all states
-function initCleaner() {
-  hideElements();  // Immediately remove the elements that already exist
-  observeDOM();      // DOM change tracking
-}
-
-// Launch of script
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initCleaner);
-} else {
-  initCleaner();
-}
+// Run the code from the beginning
+ensureBodyReady();
