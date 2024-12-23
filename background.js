@@ -1,5 +1,5 @@
 // URL contains dynamic rules
-const DYNAMIC_RULES_URL = "https://raw.githubusercontent.com/manhd89/Check/refs/heads/main/updated-dnr-lang-vi.json";
+const DYNAMIC_RULES_URL = "https://raw.githubusercontent.com/luxysiv/update-domains/refs/heads/main/updated-dnr-lang-vi.json";
 
 // Function to load rules from URL
 async function fetchDynamicRules() {
