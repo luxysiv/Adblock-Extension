@@ -13,6 +13,7 @@ const scriptMap = {
   "tvphim": "tvphim.js",
   "hhpanda": "hhpanda.js",
   "bbc.com": "bbc.js",
+  "phimnhua": "phimnhua.js",
   "hoathinh3d": {
     domains: ["hh3d", "phimhoathinh3d"],
     script: "hh3d.js"
