@@ -7,6 +7,8 @@ style.textContent = `
   [src*="images/dt"][src$=".gif"],
   [src*="wp-content/uploads"][src$=".gif"],
   [href^="/go"],
+  [class="box box-host"],
+  [class="topnhacai"],
   [href*="mailto:ads"],
   div[class="mmo for-mobile"],
   div[class="mmo mmo-fixbot for-mobile ft-box"],
