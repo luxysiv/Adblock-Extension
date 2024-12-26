@@ -23,43 +23,65 @@ globalStyle.type = 'text/css';
 globalStyle.textContent = cssRules;
 document.head.appendChild(globalStyle);
 
-// Function that hides elements "Tin tài trợ", "Dành cho phái đẹp" and "Dành riêng cho phái đẹp"
-function hideSponsoredAndLadyContent() {
-    // Hide "Tin tài trợ"
+// Function to add class to elements to be hidden
+function markSponsoredAndLadyContent() {
+    // Tick "Tin tài trợ"
     document.querySelectorAll('span').forEach(span => {
         if (span.textContent.trim() === 'Tin tài trợ') {
-            span.style.display = 'none';
+            span.classList.add('hidden-sponsored');
             const parent = span.closest('div');
-            if (parent) parent.style.display = 'none';
+            if (parent) parent.classList.add('hidden-sponsored-parent');
         }
     });
 
-    // Hide "Dành cho phái đẹp"
+    // Tick "Dành cho phái đẹp"
     document.querySelectorAll('section, h5').forEach(element => {
         if (element.textContent.trim() === 'Dành cho phái đẹp') {
             const section = element.closest('section');
-            if (section) section.style.display = 'none';
+            if (section) section.classList.add('hidden-lady');
         }
     });
 
-    // Hide "Dành riêng cho phái đẹp"
+    // Tick "Dành riêng cho phái đẹp"
     document.querySelectorAll('a').forEach(link => {
         if (link.textContent.trim() === 'Dành riêng cho phái đẹp') {
-            link.style.display = 'none';
+            link.classList.add('hidden-special-link');
             const parentHeader = link.closest('header');
-            if (parentHeader) parentHeader.style.display = 'none';
+            if (parentHeader) parentHeader.classList.add('hidden-special-header');
         }
     });
 }
 
+// Add CSS to <head> to hide elements based on class
+const style = document.createElement('style');
+style.type = 'text/css';
+style.textContent = `
+    .hidden-sponsored {
+        display: none !important;
+    }
+    .hidden-sponsored-parent {
+        display: none !important;
+    }
+    .hidden-lady {
+        display: none !important;
+    }
+    .hidden-special-link {
+        display: none !important;
+    }
+    .hidden-special-header {
+        display: none !important;
+    }
+`;
+document.head.appendChild(style);
+
 // Track changes in the DOM
-const observer = new MutationObserver(() => hideSponsoredAndLadyContent());
+const observer = new MutationObserver(() => markSponsoredAndLadyContent());
 
 // Launch DOM observer
 function startObserver() {
     if (document.body) {
         observer.observe(document.body, { childList: true, subtree: true });
-        hideSponsoredAndLadyContent();
+        markSponsoredAndLadyContent();
     } else {
         setTimeout(startObserver, 50);
     }
