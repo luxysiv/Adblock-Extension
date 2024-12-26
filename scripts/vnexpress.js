@@ -1,4 +1,4 @@
-function removeAdsAndAttributes() {
+function hideAdsAndAttributes() {
   const elementsToHide = [
     '[class="inner_section section_wrap_poll mb20"]',
     '[id="button-adblock"]', '[id="supper_masthead"]',
@@ -29,20 +29,19 @@ function removeAdsAndAttributes() {
     'li.link > a[href*="startup.vnexpress.net"]',
   ];
 
-  // Delete elements based on 'elementsToHide' 
+  // Hide elements based on 'elementsToHide'
   elementsToHide.forEach((selector) => {
     document.querySelectorAll(selector).forEach((element) => {
-      // Remove the element completely from DOM 
-      element.remove();
+      element.style.display = 'none'; // Hide the element
     });
   });
 
-  // Delete the <li> containing unwanted links 
+  // Hide the <li> containing unwanted links
   unwantedLinks.forEach((selector) => {
     document.querySelectorAll(selector).forEach((element) => {
-      const listItem = element.closest('li'); // Tìm thẻ <li> cha gần nhất
+      const listItem = element.closest('li'); // Find the closest <li> parent
       if (listItem) {
-        listItem.remove(); // Remove the whole <li> from DOM 
+        listItem.style.display = 'none'; // Hide the whole <li>
       }
     });
   });
@@ -50,18 +49,18 @@ function removeAdsAndAttributes() {
 
 function monitorAdsAdvanced() {
   const observer = new MutationObserver(() => {
-    removeAdsAndAttributes();
+    hideAdsAndAttributes();
   });
 
   function startObserver() {
     if (document.body) {
       observer.observe(document.body, {
-        childList: true, // Listen to change the list 
-        subtree: true,   // Track all branches in DOM 
+        childList: true, // Listen to changes in the list
+        subtree: true,   // Track all branches in DOM
       });
-      removeAdsAndAttributes(); // Delete elements immediately at the start 
+      hideAdsAndAttributes(); // Hide elements immediately at the start
     } else {
-      setTimeout(startObserver, 50); // Try again later if 'document.body' is not ready 
+      setTimeout(startObserver, 50); // Retry later if 'document.body' is not ready
     }
   }
 
