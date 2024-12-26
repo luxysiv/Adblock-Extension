@@ -1,6 +1,9 @@
 // Inject CSS to hide ad elements
 const css = `
     .box-raovat,
+    .detail-ggfl,
+    #admbackground,
+    .detail__flex > .detail__qc,
     .overlay-ad,
     #LeaderBoardTop,
     .footer__register,
