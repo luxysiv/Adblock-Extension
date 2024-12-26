@@ -1,4 +1,4 @@
-// Inject CSS to hide ad elements
+// CSS to hide specific elements
 const css = `
     .box-raovat,
     .detail-ggfl,
@@ -13,27 +13,27 @@ const css = `
     }
 `;
 
-// Add the defined CSS to the document
+// Add CSS to document
 const style = document.createElement('style');
 style.textContent = css;
-document.documentElement.appendChild(style);
+document.head.appendChild(style);
 
-// The element removal function is based on the keyword "Snoop" 
-function removeRaoVat() {
-    document.querySelectorAll('div.boxraovat_catedetail.mt-20').forEach(function(element) {
+// Hide elements containing the keyword "Classifieds"
+function hideRaoVat() {
+    document.querySelectorAll('div.boxraovat_catedetail.mt-20').forEach((element) => {
         if (element.textContent.includes('Rao vặt')) {
-            element.remove();
+            element.style.display = 'none'; // Hide element
         }
     });
 }
 
-// Call the function for the first time to delete the current elements 
-removeRaoVat();
+// Call function to hide available elements
+hideRaoVat();
 
-// Observing changes in DOM 
+// Observe DOM changes to hide new elements
 const observer = new MutationObserver(() => {
-    removeRaoVat(); // Delete if new element is detected 
+    hideRaoVat(); // Hide if new element is added
 });
 
-// Start observing the whole body 
+// Start observing changes throughout your body.
 observer.observe(document.body, { childList: true, subtree: true });
