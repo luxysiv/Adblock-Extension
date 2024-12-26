@@ -1,6 +1,10 @@
 // Add CSS to hide elements (static and dynamic)
 const style = document.createElement("style");
 style.textContent = `
+  [class="casters"],
+  [class="introduce"],
+  [class*="btn btn-bet"],
+  [class^="group-link"][class$="d-sm-none"],
   [class*="bbURL"],
   [class="bbColor"],
   [id*="partner"],
