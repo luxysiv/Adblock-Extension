@@ -28,8 +28,8 @@ const style = document.createElement('style');
 style.textContent = css;
 document.documentElement.appendChild(style);
 
-// Function to remove unwanted content dynamically
-function removeUnwantedContent() {
+// Function to hide unwanted content dynamically
+function hideUnwantedContent() {
     // Keywords to identify unwanted elements based on their class, ID, or href attributes
     const keywords = [
         "phui.bongdaplus.vn", "mansion-sports",
@@ -41,52 +41,42 @@ function removeUnwantedContent() {
         "/bet-of-the-day-tags", "/nhan-dinh-bong-da"
     ];
 
-    // Array to store CSS selectors for removal
-    const selectorsToRemove = [];
+    // Array to store CSS selectors for hiding
+    const selectorsToHide = [];
 
     // Generate CSS selectors for keywords
     keywords.forEach(keyword => {
-        selectorsToRemove.push(
+        selectorsToHide.push(
             `[class*="${keyword}"]`,    // Matches elements with a class containing the keyword
             `[id*="${keyword}"]`,       // Matches elements with an ID containing the keyword
             `a[href*="${keyword}"]`     // Matches anchor tags with href containing the keyword
         );
     });
 
-    // Remove elements matching the generated selectors
-    selectorsToRemove.forEach(selector => {
+    // Hide elements matching the generated selectors
+    selectorsToHide.forEach(selector => {
         document.querySelectorAll(selector).forEach(element => {
-            const parent = element.parentElement; // Save the parent element before removal
-            element.remove(); // Remove the element
-
-            // If the parent has no remaining children, remove it as well
-            if (parent && parent.children.length === 0) {
-                parent.remove();
-            }
+            // Apply display: none to hide the element
+            element.style.display = 'none';
         });
     });
 
-    // Remove <li> elements containing unwanted links
+    // Hide <li> elements containing unwanted links
     keywords.forEach(keyword => {
         document.querySelectorAll(`a[href*="${keyword}"]`).forEach(element => {
             const listItem = element.closest('li'); // Find the nearest <li> ancestor
             if (listItem) {
-                const parent = listItem.parentElement; // Save the parent element
-                listItem.remove(); // Remove the <li> element
-
-                // Remove the parent if it has no remaining children
-                if (parent && parent.children.length === 0) {
-                    parent.remove();
-                }
+                // Apply display: none to hide the <li> element
+                listItem.style.display = 'none';
             }
         });
     });
 }
 
-// Function to monitor changes in the DOM and remove unwanted content dynamically
+// Function to monitor changes in the DOM and hide unwanted content dynamically
 function monitorContentChanges() {
     const observer = new MutationObserver(() => {
-        removeUnwantedContent(); // Remove unwanted elements whenever the DOM changes
+        hideUnwantedContent(); // Hide unwanted elements whenever the DOM changes
     });
 
     // Start observing DOM changes
@@ -98,7 +88,7 @@ function monitorContentChanges() {
             });
 
             // Perform an initial cleanup when the observer starts
-            removeUnwantedContent();
+            hideUnwantedContent();
         } else {
             // Retry after a short delay if the document body is not ready
             setTimeout(startObserver, 50);
