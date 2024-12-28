@@ -15,6 +15,7 @@ const scriptMap = {
   "bbc.com": "bbc.js",
   "phimnhua": "phimnhua.js",
   "apkpure": "apkpure.js",
+  "apkmirror.com": "apkmirror.js",
   "hoathinh3d": {
     domains: ["hh3d", "phimhoathinh3d"],
     script: "hh3d.js"
