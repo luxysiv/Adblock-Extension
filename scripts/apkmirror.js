@@ -1,7 +1,13 @@
 // Create a <style> tag to insert CSS into the <head>
 const style = document.createElement("style");
 style.textContent = `
-  /* Hide static and dynamic elements */
+  .listWidget > div.appRow:has(> div.ains > span.advertisement-text),
+  [class$="ains-has-label ains-apkm_release_page_below_description_above_downloads"],
+  [class$="ains-has-label ains-apkm_release_page_top"],
+  [class$="ains-has-label ains-apkm_billboard_top"],
+  [class$="ains-has-label ains-apkm_thankyou_page_top"],
+  [class$="ains-has-label ains-apkm_apk_page_top"],
+  [class="adsbygoogle adslot apkm-initialized"],
   [class^="advertisement-text"],
   [id="bottom-slider"],
   [id^="ai_widget-"] {
