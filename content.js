@@ -16,6 +16,7 @@ const scriptMap = {
   "phimnhua": "phimnhua.js",
   "apkpure": "apkpure.js",
   "apkmirror.com": "apkmirror.js",
+  "uptodown.com": "uptodown.js",
   "hoathinh3d": {
     domains: ["hh3d", "phimhoathinh3d"],
     script: "hh3d.js"
