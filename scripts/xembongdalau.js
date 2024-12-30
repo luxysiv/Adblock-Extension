@@ -4,7 +4,7 @@ style.textContent = `
   [class="casters"],
   [class="introduce"],
   [class*="btn btn-bet"],
-  [class^="group-link"][class$="d-sm-none"],
+  [class="group-link dt d-inline-block d-sm-none"],
   [class*="bbURL"],
   [class="bbColor"],
   [id*="partner"],
