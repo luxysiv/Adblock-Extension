@@ -134,10 +134,6 @@ document.addEventListener('DOMContentLoaded', () => {
         .yt-playability-error-supported-renderers,
         tp-yt-paper-dialog:has(#feedback.ytd-enforcement-message-view-model),
         ytd-reel-video-renderer:has(.ytd-ad-slot-renderer),
-        #player-ads,
-        ytd-ad-slot-renderer,
-        ytd-rich-item-renderer:has(.ytd-ad-slot-renderer),
-        tp-yt-paper-dialog:has(#feedback.ytd-enforcement-message-view-model),
         .ytp-ad-timed-pie-countdown-container
     `;
     const style = document.createElement('style');
