@@ -20,22 +20,3 @@ const css = `
 const style = document.createElement('style');
 style.textContent = css;
 document.documentElement.appendChild(style);
-
-// Prevent JavaScript execution by removing <script> elements
-const observer = new MutationObserver((mutations) => {
-    mutations.forEach((mutation) => {
-        mutation.addedNodes.forEach((node) => {
-            if (node.tagName === 'SCRIPT') {
-                node.parentNode.removeChild(node);
-            }
-        });
-    });
-});
-
-observer.observe(document.documentElement, { childList: true, subtree: true });
-
-// Stop inline scripts from executing
-document.addEventListener('beforescriptexecute', (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-}, true);
