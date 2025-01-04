@@ -13,6 +13,8 @@ const scriptMap = {
   "tvphim": "tvphim.js",
   "hhpanda": "hhpanda.js",
   "bbc.com": "bbc.js",
+  "hhchina": "hhchina.js",
+  "tv3dhay": "tv3dhay.js",
   "dantri.com.vn": "dantri.js",
   "phimnhua": "phimnhua.js",
   "apkpure": "apkpure.js",
