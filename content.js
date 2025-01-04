@@ -5,11 +5,28 @@ const excludedDomains = [
   "cloudflare.com"
 ];
 
-// Read mapping from JSON file
+// Cache key for mapping in chrome.storage.local
+const CACHE_KEY = "scriptMappingCache";
+
+// Load mapping from cache or fetch and cache it
 async function loadMapping() {
-  const response = await fetch(chrome.runtime.getURL("mapping.json"));
-  const mapping = await response.json();
-  return mapping;
+  return new Promise((resolve) => {
+    chrome.storage.local.get(CACHE_KEY, async (data) => {
+      if (data[CACHE_KEY]) {
+        // Mapping found in cache
+        resolve(data[CACHE_KEY]);
+      } else {
+        // Mapping not in cache, fetch it
+        const response = await fetch(chrome.runtime.getURL("mapping.json"));
+        const mapping = await response.json();
+
+        // Cache mapping for future use
+        chrome.storage.local.set({ [CACHE_KEY]: mapping }, () => {
+          resolve(mapping);
+        });
+      }
+    });
+  });
 }
 
 // Get current hostname
