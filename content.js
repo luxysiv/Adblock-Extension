@@ -1,7 +1,8 @@
 // Exclusion List
 const excludedDomains = [
   "github.com",
-  "workers.dev"
+  "workers.dev",
+  "cloudflare.com"
 ];
 
 // Read mapping from JSON file
