@@ -1,0 +1,38 @@
+{
+  "phimmoichill": "phimmoichill.js",
+  "bongdaplus.vn": "bongdaplus.js",
+  "vnexpress.net": "vnexpress.js",
+  "youtube.com": "youtube.js",
+  "phimnhanh": "phimnhanh.js",
+  "24h.com.vn": "24h.js",
+  "tuoitre.vn": "tuoitre.js",
+  "truyensex": "truyensex.js",
+  "animevietsub": "animevietsub.js",
+  "phimmoi.": "phimmoi.js",
+  "tvphim": "tvphim.js",
+  "hhpanda": "hhpanda.js",
+  "bbc.com": "bbc.js",
+  "hhchina": "hhchina.js",
+  "tv3dhay": "tv3dhay.js",
+  "dantri.com.vn": "dantri.js",
+  "phimnhua": "phimnhua.js",
+  "apkpure": "apkpure.js",
+  "apkmirror.com": "apkmirror.js",
+  "uptodown.com": "uptodown.js",
+  "hoathinh3d": {
+    "domains": [
+      "hh3d", 
+      "phimhoathinh3d"
+    ],
+    "script": "hh3d.js"
+  },
+  "xembongdalau": {
+    "domains": [
+      "thapcam",
+      "vebo",
+      "90phut",
+      "xoilac",
+      "banhkhuc"],
+    "script": "xembongdalau.js"
+  }
+}
