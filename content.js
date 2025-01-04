@@ -1,4 +1,4 @@
-// Mapping between hostname and script paths
+// Mapping between hostname and script
 const scriptMap = {
   "phimmoichill": "phimmoichill.js",
   "bongdaplus.vn": "bongdaplus.js",
@@ -8,7 +8,7 @@ const scriptMap = {
   "24h.com.vn": "24h.js",
   "tuoitre.vn": "tuoitre.js",
   "truyensex": "truyensex.js",
-  "animevietsub" :"animevietsub.js",
+  "animevietsub": "animevietsub.js",
   "phimmoi.": "phimmoi.js",
   "tvphim": "tvphim.js",
   "hhpanda": "hhpanda.js",
@@ -25,46 +25,51 @@ const scriptMap = {
     script: "hh3d.js"
   },
   "xembongdalau": {
-    // Multiple domains point to the same script
     domains: ["thapcam", "vebo", "90phut", "xoilac", "banhkhuc"],
     script: "xembongdalau.js"
   }
 };
 
-// Get the current hostname
+// List of excluded hostnames
+const excludedDomains = [
+  "github.com",
+  "workers.dev"
+];
+
+// Get current hostname
 const hostname = location.hostname;
 
-// Find the matching script for the current page
+// Check and find suitable script
 let scriptToInject = null;
 
 Object.keys(scriptMap).forEach((key) => {
   const mapping = scriptMap[key];
 
   if (typeof mapping === "string") {
-    // Single domain case
+    // In case of a domain
     if (hostname.includes(key)) {
       scriptToInject = mapping;
     }
   } else if (typeof mapping === "object" && mapping.domains) {
-    // Multiple domains case
+    // Multiple domain case
     if (mapping.domains.some((domain) => hostname.includes(domain))) {
       scriptToInject = mapping.script;
     }
   }
 });
 
-// Inject the matching script if found
+// Inject the corresponding script or skip if it is in the exclusion list.
 if (scriptToInject) {
   const scriptPath = chrome.runtime.getURL(`scripts/${scriptToInject}`);
 
-  // Create and inject the script
+  // Create and inject script
   const script = document.createElement("script");
   script.src = scriptPath;
   script.type = "text/javascript";
-  script.async = false; // Ensure script runs in order
+  script.async = false; // Make sure scripts run sequentially
   document.documentElement.appendChild(script);
-} else {
-  // If there is no separate script, run cosmetic.js
+} else if (!excludedDomains.some((domain) => hostname.includes(domain))) {
+  // If there is no matching script and it is not on the exclusion list
   const scriptPath = chrome.runtime.getURL("scripts/cosmetic.js");
   const script = document.createElement("script");
   script.src = scriptPath;
