@@ -1,8 +1,9 @@
-// Add CSS to hide elements (static and dynamic)
-const style = document.createElement("style");
-style.textContent = `
-  [href="javascript:hide_catfish();"] {
-    display: none !important;
-  }
+// Inject CSS to hide ad elements
+const css = `
+    #hide_catfish {
+        display: none !important;
+    }
 `;
-document.head.appendChild(style);
+const style = document.createElement('style');
+style.textContent = css;
+document.documentElement.appendChild(style);
