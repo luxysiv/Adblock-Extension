@@ -8,25 +8,45 @@ const excludedDomains = [
 // Cache key for mapping in chrome.storage.local
 const CACHE_KEY = "scriptMappingCache";
 
+// Preload mapping and store it globally
+let cachedMapping = null;
+
 // Load mapping from cache or fetch and cache it
 async function loadMapping() {
+  if (cachedMapping) {
+    return cachedMapping; // Return immediately if already cached
+  }
+
   return new Promise((resolve) => {
     chrome.storage.local.get(CACHE_KEY, async (data) => {
       if (data[CACHE_KEY]) {
-        // Mapping found in cache
-        resolve(data[CACHE_KEY]);
+        cachedMapping = data[CACHE_KEY];
+        resolve(cachedMapping);
       } else {
-        // Mapping not in cache, fetch it
+        // Fetch mapping only if not found in cache
         const response = await fetch(chrome.runtime.getURL("mapping.json"));
-        const mapping = await response.json();
-
+        cachedMapping = await response.json();
         // Cache mapping for future use
-        chrome.storage.local.set({ [CACHE_KEY]: mapping }, () => {
-          resolve(mapping);
+        chrome.storage.local.set({ [CACHE_KEY]: cachedMapping }, () => {
+          resolve(cachedMapping);
         });
       }
     });
   });
+}
+
+// Precompile regular expressions for domain matching
+function createDomainMatchers(mapping) {
+  const matchers = [];
+  Object.keys(mapping).forEach((key) => {
+    if (typeof mapping[key] === "string") {
+      matchers.push({ regex: new RegExp(key), script: mapping[key] });
+    } else if (typeof mapping[key] === "object" && mapping[key].domains) {
+      const domainsRegex = new RegExp(mapping[key].domains.join("|"));
+      matchers.push({ regex: domainsRegex, script: mapping[key].script });
+    }
+  });
+  return matchers;
 }
 
 // Get current hostname
@@ -35,31 +55,21 @@ const hostname = location.hostname;
 // Inject script function
 async function injectScript() {
   const scriptMap = await loadMapping();
+  const domainMatchers = createDomainMatchers(scriptMap);
 
   let scriptToInject = null;
 
-  // Find the right script
-  Object.keys(scriptMap).forEach((key) => {
-    const mapping = scriptMap[key];
-
-    if (typeof mapping === "string") {
-      // In case of a domain
-      if (hostname.includes(key)) {
-        scriptToInject = mapping;
-      }
-    } else if (typeof mapping === "object" && mapping.domains) {
-      // Multiple domain case
-      if (mapping.domains.some((domain) => hostname.includes(domain))) {
-        scriptToInject = mapping.script;
-      }
+  // Find the right script using precompiled matchers
+  for (const matcher of domainMatchers) {
+    if (matcher.regex.test(hostname)) {
+      scriptToInject = matcher.script;
+      break;
     }
-  });
+  }
 
-  // Inject the corresponding script or skip if it is in the exclusion list.
+  // Inject the corresponding script or skip if it is in the exclusion list
   if (scriptToInject) {
     const scriptPath = chrome.runtime.getURL(`scripts/${scriptToInject}`);
-
-    // Create and inject script
     const script = document.createElement("script");
     script.src = scriptPath;
     script.type = "text/javascript";
