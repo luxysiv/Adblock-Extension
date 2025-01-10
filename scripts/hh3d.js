@@ -3,6 +3,7 @@ const css = `
     .ads,
     .closecf,
     .adsv2,
+    #clearads,
     #box_ads,
     #catfish,
     #header_ads,
