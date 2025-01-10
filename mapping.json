@@ -23,7 +23,8 @@
   "uptodown.com": "uptodown.js",
   "hoathinh3d": {
     "domains": [
-      "hh3d", 
+      "hh3d",
+      "hhtq",
       "phimhoathinh3d"
     ],
     "script": "hh3d.js"
