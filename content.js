@@ -2,7 +2,8 @@
 const excludedDomains = [
   "github.com",
   "workers.dev",
-  "cloudflare.com"
+  "cloudflare.com",
+  "ohaytv"
 ];
 
 // Cache key for mapping in chrome.storage.local
