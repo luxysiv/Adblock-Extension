@@ -1,4 +1,4 @@
-name: Build Extension
+aname: Build Extension
 on:
   workflow_dispatch:
 
@@ -25,13 +25,6 @@ jobs:
         FILENAME="Adblock-Extension-v${GITHUB_SHA::7}.crx"
         crx pack ./ -o ./$FILENAME -p my-extension.pem
         echo "FILENAME=$FILENAME" >> $GITHUB_ENV
-
-    - name: Save .pem to cache
-      if: steps.pem-cache.outputs.cache-hit != 'true'
-      uses: actions/cache@main
-      with:
-        path: my-extension.pem
-        key: pem-key
 
     - name: Get latest commit message
       run: |
