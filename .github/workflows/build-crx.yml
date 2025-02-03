@@ -1,4 +1,4 @@
-aname: Build Extension
+name: Build Extension
 on:
   workflow_dispatch:
 
