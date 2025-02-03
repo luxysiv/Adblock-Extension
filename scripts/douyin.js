@@ -2,6 +2,7 @@
 const style = document.createElement("style");
 style.textContent = `
   [id="web-login-container"],
+  div[id="captcha_container"],
   [id*="login-full-panel"],
   [class="douyin-login__header"],
   article[class="web-login-common-wrapper"]>div {
