@@ -16,19 +16,6 @@ jobs:
       with:
         node-version: '20'
 
-    - name: Restore .pem from cache
-      id: pem-cache
-      uses: actions/cache@main
-      with:
-        path: my-extension.pem
-        key: pem-key
-
-    - name: Generate .pem if not exists
-      run: |
-        if [ ! -f "my-extension.pem" ]; then
-          openssl genrsa -out my-extension.pem 2048
-        fi
-
     - name: Install dependencies
       run: |
         npm install -g crx
