@@ -20,6 +20,10 @@ jobs:
       run: |
         npm install -g crx
 
+    - name: Create PEM file from secret
+      run: |
+        echo "${{ secrets.EXTENSION_PRIVATE_KEY }}" > my-extension.pem
+
     - name: Package the Chrome Extension
       run: |
         FILENAME="Adblock-Extension-v${GITHUB_SHA::7}.crx"
