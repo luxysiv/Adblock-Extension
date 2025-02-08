@@ -2,6 +2,7 @@
 const style = document.createElement("style");
 style.textContent = `
   .listWidget > div.appRow:has(> div.ains > span.advertisement-text),
+  [class*="ains-has-label ains-apkm_release_page_descriptiontab"],
   [class$="ains-has-label ains-apkm_release_page_below_description_above_downloads"],
   [class$="ains-has-label ains-apkm_release_page_top"],
   [class$="ains-has-label ains-apkm_billboard_top"],
