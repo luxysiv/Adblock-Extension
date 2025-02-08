@@ -3,6 +3,8 @@ const style = document.createElement("style");
 style.textContent = `
   .listWidget > div.appRow:has(> div.ains > span.advertisement-text),
   .x-showOnTabletAndDesktop.google-ad-square-inline.gooWidget > .apkm-initialized.adslot.adsbygoogle,
+  .ai-viewport-5.ai-viewport-1.ains-apkm_release_page_descriptiontab.ains-has-label.ains-29.ains,
+  .ai-viewport-5.ai-viewport-1.ains-apkm_app_page_descriptiontab.ains-has-label.ains-35.ains,
   [class$="ains-has-label ains-apkm_release_page_below_description_above_downloads"],
   [class$="ains-has-label ains-apkm_release_page_top"],
   [class$="ains-has-label ains-apkm_billboard_top"],
