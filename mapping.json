@@ -1,6 +1,5 @@
 {
   "phimmoichill": "phimmoichill.js",
-  "phimmoiday": "phimmoiday.js",
   "bongdaplus.vn": "bongdaplus.js",
   "vnexpress.net": "vnexpress.js",
   "youtube.com": "youtube.js",
@@ -9,7 +8,6 @@
   "tuoitre.vn": "tuoitre.js",
   "truyensex": "truyensex.js",
   "animevietsub": "animevietsub.js",
-  "phimmoi.": "phimmoi.js",
   "tvphim": "tvphim.js",
   "anime": "anime.js",
   "nettruyenvie" : "nettruyenvie.js",
@@ -46,5 +44,12 @@
       "xoilac",
       "banhkhuc"],
     "script": "xembongdalau.js"
+  },
+  "phimmoi": {
+    "domains": [
+      "phimmoi.",
+      "phimmoiday",
+      "daophimtrung"],
+    "script": "phimmoi.js"
   }
 }
