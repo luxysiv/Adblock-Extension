@@ -17,7 +17,8 @@ style.textContent = `
   [id*="invideo_wrapper"],
   [class*="Adv ad-center-header"],
   [class*="pc-catfixx"],
-  [id="floating_ads_bottom_textcss_x"] {
+  [id="floating_ads_bottom_textcss_x"],
+  [src^="https://i.imgur.com"][src$=".gif"] {
     display: none !important;
   }
 `;
