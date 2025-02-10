@@ -16,7 +16,8 @@ style.textContent = `
   [class*="Ads ads_player"],
   [id*="invideo_wrapper"],
   [class*="Adv ad-center-header"],
-  [class*="pc-catfixx"] {
+  [class*="pc-catfixx"],
+  [id="floating_ads_bottom_textcss_x"] {
     display: none !important;
   }
 `;
