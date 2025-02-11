@@ -1,11 +1,17 @@
-// Selector to hide elements (declared once)
-const selectorsToHide = '[data-testid*="ad-unit"]';
-
 // Add CSS to hide immediately
-const style = document.createElement('style');
-style.textContent = `
-  ${selectorsToHide} {
-    display: none !important;
+function addStyle() {
+  if (document.head) {
+    const style = document.createElement("style");
+    style.textContent = `
+      [data-testid*="ad-unit"] {
+        display: none !important;
+      }
+    `;
+    document.head.appendChild(style);
+  } else {
+    // If document.head does not ready, try again after 10ms
+    setTimeout(addStyle, 10);
   }
-`;
-document.head.appendChild(style);
+}
+
+addStyle();
