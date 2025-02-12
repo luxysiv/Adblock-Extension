@@ -1,6 +1,7 @@
 // Add CSS to hide elements as soon as the script runs
 const styleTag = document.createElement('style');
 styleTag.textContent = `
+  .box-kd-300,
   [class="inner_section section_wrap_poll mb20"],
   [id="button-adblock"],
   [id="supper_masthead"],
