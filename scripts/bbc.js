@@ -1,13 +1,16 @@
 // Add CSS to hide immediately
 function addStyle() {
-  const style = document.createElement("style");
-  style.textContent = `
-    [data-testid*="ad-unit"] {
-      display: none !important;
-    }
-  `;
-  document.head.appendChild(style);
-  console.log("Style added successfully!");
+  if (document.head) {
+    const style = document.createElement("style");
+    style.textContent = `
+      [data-testid*="ad-unit"] {
+        display: none !important;
+      }
+    `;
+    document.head.appendChild(style);
+  } else {
+    setTimeout(addStyle, 10);
+  }
 }
 
 // Using MutationObserver to monitor DOM changes
@@ -24,7 +27,5 @@ observer.observe(document.documentElement, {
   subtree: true,
 });
 
-// Call addStyle() immediately if document.head already exists
-if (document.head) {
-  addStyle();
-}
+// Call the addStyle() function immediately
+addStyle();
