@@ -9,23 +9,9 @@ function addStyle() {
     `;
     document.head.appendChild(style);
   } else {
+    // If document.head does not ready, try again after 10ms
     setTimeout(addStyle, 10);
   }
 }
 
-// Using MutationObserver to monitor DOM changes
-const observer = new MutationObserver((mutations, obs) => {
-  if (document.head) {
-    addStyle();
-    obs.disconnect(); // Stop tracking after completion
-  }
-});
-
-// Start tracking the entire document
-observer.observe(document.documentElement, {
-  childList: true,
-  subtree: true,
-});
-
-// Call the addStyle() function immediately
 addStyle();
