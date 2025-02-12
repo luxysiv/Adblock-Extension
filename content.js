@@ -7,7 +7,8 @@ const excludedDomains = [
   "fast.com",
   "speedtest.net",
   "vnexpress.net",
-  "bbc.com"
+  "bbc.com",
+  "dantri.com.vn"
 ];
 
 // Cache key for mapping in chrome.storage.local
