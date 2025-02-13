@@ -7,7 +7,6 @@ const excludedDomains = [
   "fast.com",
   "speedtest.net",
   "vnexpress.net",
-  "bbc.com",
   "dantri.com.vn"
 ];
 
