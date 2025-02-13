@@ -21,7 +21,10 @@
   },
   "content_scripts": [
     {
-      "matches": ["*://vnexpress.net/*"],
+      "matches": [
+        "*://vnexpress.net/*",
+        "*://*.vnexpress.net/*"
+      ],
       "js": ["scripts/vnexpress.js"],
       "run_at": "document_start"
     },
