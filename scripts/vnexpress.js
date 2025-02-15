@@ -27,7 +27,8 @@ styleTag.textContent = `
   [id*="banner_top"],
   [id*="raovat"],
   [id*="thongtindoanhnghiep"],
-  [class="width_common box-ewiki animated animatedFadeInUp fadeInUp"] {
+  [class="width_common box-ewiki animated animatedFadeInUp fadeInUp"],
+  [class="art_item art_section list_news_common list_news_common_v2 inner_section width_common article_ads"] {
     display: none !important;
   }
 `;
