@@ -31,8 +31,7 @@ styleTag.textContent = `
   [class="art_item art_section list_news_common list_news_common_v2 inner_section width_common article_ads"],
   [class="inner_section box_category box_category_v2 box-tvol-vs"],
   [class="section box_category_v2 section_ads_300x250"],
-  [class="section box_300_targer clearfix"],
-  {
+  [class="section box_300_targer clearfix"] {
     display: none !important;
   }
 `;
