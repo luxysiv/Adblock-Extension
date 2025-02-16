@@ -44,6 +44,11 @@
       "run_at": "document_start"
     },
     {
+      "matches": ["*://tuoitre.vn/*"],
+      "js": ["scripts/tuoitre.js"],
+      "run_at": "document_start"
+    },
+    {
       "matches": ["<all_urls>"],
       "js": ["content.js"],
       "run_at": "document_start"
