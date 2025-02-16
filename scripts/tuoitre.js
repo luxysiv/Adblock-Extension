@@ -3,6 +3,7 @@ function addStyle() {
   if (document.head) {
     const style = document.createElement("style");
     style.textContent = `
+      .gridmenu,
       .box-raovat,
       .detail-ggfl,
       #admbackground,
@@ -11,7 +12,10 @@ function addStyle() {
       #LeaderBoardTop,
       .footer__register,
       .footer__m-right,
-      .detail__cmain .detail-follow-gg {
+      .detail__cmain .detail-follow-gg,
+      div.item:nth-of-type(20),
+      div.item:nth-of-type(24),
+      div.item:nth-of-type(25) {
         display: none !important;
       }
     `;
