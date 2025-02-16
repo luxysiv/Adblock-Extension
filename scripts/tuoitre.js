@@ -24,22 +24,36 @@ function addStyle() {
 // Call the addStyle() function immediately
 addStyle();
 
-// Hide elements containing the keyword "Classifieds"
+// Hide elements containing the keyword "Rao vặt"
 function hideRaoVat() {
-    document.querySelectorAll('div.boxraovat_catedetail.mt-20').forEach((element) => {
-        if (element.textContent.includes('Rao vặt')) {
-            element.style.display = 'none'; // Hide element
-        }
-    });
+  document.querySelectorAll('div.boxraovat_catedetail.mt-20').forEach((element) => {
+    if (element.textContent.includes('Rao vặt')) {
+      element.style.display = 'none'; // Hide element
+    }
+  });
 }
 
-// Call function to hide available elements
-hideRaoVat();
+// Function to start the observer safely
+function startObserver() {
+  if (!document.body) {
+    setTimeout(startObserver, 10); // Retry until document.body is available
+    return;
+  }
 
-// Observe DOM changes to hide new elements
-const observer = new MutationObserver(() => {
-    hideRaoVat(); // Hide if new element is added
-});
+  // Call function to hide available elements
+  hideRaoVat();
 
-// Start observing changes throughout your body.
-observer.observe(document.body, { childList: true, subtree: true });
+  // Observe DOM changes to hide new elements
+  const observer = new MutationObserver(() => {
+    hideRaoVat(); // Hide if a new element is added
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+}
+
+// Ensure DOM is loaded before running the observer
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", startObserver);
+} else {
+  startObserver();
+}
