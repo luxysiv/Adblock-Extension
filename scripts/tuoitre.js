@@ -1,22 +1,28 @@
-// CSS to hide specific elements
-const css = `
-    .box-raovat,
-    .detail-ggfl,
-    #admbackground,
-    .detail__flex > .detail__qc,
-    .overlay-ad,
-    #LeaderBoardTop,
-    .footer__register,
-    .footer__m-right,
-    .detail__cmain .detail-follow-gg {
+// Add CSS to hide immediately
+function addStyle() {
+  if (document.head) {
+    const style = document.createElement("style");
+    style.textContent = `
+      .box-raovat,
+      .detail-ggfl,
+      #admbackground,
+      .detail__flex > .detail__qc,
+      .overlay-ad,
+      #LeaderBoardTop,
+      .footer__register,
+      .footer__m-right,
+      .detail__cmain .detail-follow-gg {
         display: none !important;
-    }
-`;
+      }
+    `;
+    document.head.appendChild(style);
+  } else {
+    setTimeout(addStyle, 10);
+  }
+}
 
-// Add CSS to document
-const style = document.createElement('style');
-style.textContent = css;
-document.head.appendChild(style);
+// Call the addStyle() function immediately
+addStyle();
 
 // Hide elements containing the keyword "Classifieds"
 function hideRaoVat() {
