@@ -91,7 +91,7 @@ function monitorContentChanges() {
             hideUnwantedContent();
         } else {
             // Retry after a short delay if the document body is not ready
-            setTimeout(startObserver, 50);
+            setTimeout(startObserver, 10);
         }
     }
 
