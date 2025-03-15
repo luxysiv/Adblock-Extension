@@ -20,7 +20,6 @@ style.textContent = `
   div[class*="bg-overlay active"],
   div[class*="modal"],
   [class*="modal-"].show,
-  div[class*="inner"],
   div.d-sm-none.group-link:nth-of-type(3) {
     display: none !important;
   }
