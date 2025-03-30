@@ -9,6 +9,7 @@ style.textContent = `
   [class*="bbURL"],
   [class="bbColor"],
   [id*="partner"],
+  [class*="size-728x90"],
   [src*="images/dt"][src$=".gif"],
   [src*="wp-content/uploads"][src$=".gif"],
   [href^="/go"],
@@ -22,6 +23,7 @@ style.textContent = `
   [class*="modal-"].show,
   div.d-sm-none.group-link:nth-of-type(3) {
     display: none !important;
+    visibility: hidden !important;
   }
 `;
 document.head.appendChild(style);
