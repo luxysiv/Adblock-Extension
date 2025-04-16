@@ -1,4 +1,3 @@
-// Add CSS to hide elements as soon as the script runs
 const styleTag = document.createElement('style');
 styleTag.textContent = `
   .box-kd-300,
@@ -33,46 +32,12 @@ styleTag.textContent = `
   [class="art_item art_section list_news_common list_news_common_v2 inner_section width_common article_ads"],
   [class="inner_section box_category box_category_v2 box-tvol-vs"],
   [class="section box_category_v2 section_ads_300x250"],
-  [class="section box_300_targer clearfix"] {
+  [class="section box_300_targer clearfix"],
+  li.item-menu:has(a[href*="raovat.vnexpress.net"]),
+  li.item-menu:has(a[href*="startup.vnexpress.net"]),
+  li.link:has(a[href*="raovat.vnexpress.net"]),
+  li.link:has(a[href*="startup.vnexpress.net"]) {
     display: none !important;
   }
 `;
 document.documentElement.appendChild(styleTag);
-
-// Handling unwanted links
-function hideUnwantedLinks() {
-  const unwantedLinks = [
-    'li.item-menu > a[href*="raovat.vnexpress.net"]',
-    'li.item-menu > a[href*="startup.vnexpress.net"]',
-    'li.link > a[href*="raovat.vnexpress.net"]',
-    'li.link > a[href*="startup.vnexpress.net"]',
-  ];
-
-  unwantedLinks.forEach((selector) => {
-    document.querySelectorAll(selector).forEach((element) => {
-      const listItem = element.closest('li');
-      if (listItem) {
-        listItem.style.display = 'none';
-      }
-    });
-  });
-}
-
-// Watch the DOM to hide elements when the DOM changes
-const observer = new MutationObserver(() => {
-  hideUnwantedLinks();
-});
-
-function startObserver() {
-  if (document.body) {
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true,
-    });
-    hideUnwantedLinks(); // Do it right from the start
-  } else {
-    setTimeout(startObserver, 50);
-  }
-}
-
-startObserver();
