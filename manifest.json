@@ -22,7 +22,7 @@
   "content_scripts": [
     {
       "matches": [
-        "*://xvideos.com/*"
+        "*://www.xvideos.com/*"
       ],
       "js": ["scripts/xvideos.js"],
       "run_at": "document_start"
