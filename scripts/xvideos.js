@@ -3,11 +3,11 @@ style.textContent = `
   .exo-ad-ins-div.exo-ad-playersiderectangle,
   .remove-ads,
   #ad-footer,
-  .thumb-block.video-ad.video-ad-support-mobile.tb_full_init,
   .tb_full_init.thumb-nat-exo-ad.thumb-nat-ad.thumb-ad.thumb-block,
+  .thumb-block.video-ad.video-ad-support-mobile.tb_full_init,
   #ad-header-mobile-contener,
   .premium-results-line {
     display: none !important;
   }
 `;
-(document.head || document.documentElement).appendChild(style);
+document.documentElement.appendChild(style);
