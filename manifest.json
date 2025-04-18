@@ -29,6 +29,20 @@
     },
     {
       "matches": [
+        "*://www.youjizz.com/*"
+      ],
+      "js": ["scripts/youjizz.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.pornhub.com/*"
+      ],
+      "js": ["scripts/pornhub.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
         "*://vnexpress.net/*",
         "*://*.vnexpress.net/*"
       ],
