@@ -4,9 +4,9 @@ style.textContent = `
   .text-center.mobile-only.bottom_pr.clear,
   .mobile-only > .text-center,
   .text-center.mobile-only.bottom_pr,
-  .relatedThumbPr-frame
+  .video-thumb:has(.relatedThumbPr-frame) 
   {
-    display: none !important;
+    display: none;
   }
 `;
 (document.head || document.documentElement).appendChild(style);
