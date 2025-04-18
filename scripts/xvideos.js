@@ -1,6 +1,7 @@
 // Add CSS to hide immediately
 const style = document.createElement("style");
   style.textContent = `
+  .tb_full_init.thumb-nat-exo-ad.thumb-nat-ad.thumb-ad.thumb-block,
     [class="exo-ad-ins-div exo-ad-playersiderectangle"],
     [class="remove-ads"],
     [id="ad-footer"],
