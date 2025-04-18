@@ -24,7 +24,7 @@
       "matches": [
         "*://www.xvideos.com/*"
       ],
-      "js": ["scripts/xvideos.js"],
+      "js": ["scripts/xvideos.css"],
       "run_at": "document_start"
     },
     {
