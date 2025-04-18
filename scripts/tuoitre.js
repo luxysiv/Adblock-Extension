@@ -1,3 +1,4 @@
+// Add CSS to hide immediately
 const style = document.createElement("style");
   style.textContent = `
     .gridmenu,
@@ -15,7 +16,7 @@ const style = document.createElement("style");
     div.item:nth-of-type(25),
     .boxraovat_catedetail.mt-20:has(a[href*="raovat.tuoitre.vn"])
     {
-       display: none !important;
+      display: none !important;
     }
   `;
-document.head.appendChild(style);
+(document.head || document.documentElement).appendChild(style);
