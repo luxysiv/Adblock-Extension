@@ -1,15 +1,13 @@
-// Add CSS to hide immediately
 const style = document.createElement("style");
-  style.textContent = `
+style.textContent = `
+  .exo-ad-ins-div.exo-ad-playersiderectangle,
+  .remove-ads,
+  #ad-footer,
+  .thumb-block.video-ad.video-ad-support-mobile.tb_full_init,
   .tb_full_init.thumb-nat-exo-ad.thumb-nat-ad.thumb-ad.thumb-block,
-    [class="exo-ad-ins-div exo-ad-playersiderectangle"],
-    [class="remove-ads"],
-    [id="ad-footer"],
-    [class*="video-ad video-ad-support-mobile"],
-    [id="ad-header-mobile-contener"],
-    [class="premium-results-line"]
-    {
-      display: none !important;
-    }
-  `;
+  #ad-header-mobile-contener,
+  .premium-results-line {
+    display: none !important;
+  }
+`;
 (document.head || document.documentElement).appendChild(style);
