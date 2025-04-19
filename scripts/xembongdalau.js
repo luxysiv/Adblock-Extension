@@ -1,5 +1,5 @@
 setTimeout(() => {
-  const s = document.createElement("style");
+  const style = document.createElement("style");
   style.textContent = `
     .d-sm-none,
     [class="casters"],
