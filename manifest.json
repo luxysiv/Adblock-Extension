@@ -21,11 +21,17 @@
   },
   "content_scripts": [
     {
-       "matches": [
-         "*://google.*/search*"
-       ],
-       "js": ["scripts/google.js"],
-       "run_at": "document_start"
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "js": ["scripts/youtube.js"]
+    },
+    {
+      "matches": [
+        "*://google.*/search*"
+      ],
+      "js": ["scripts/google.js"],
+      "run_at": "document_start"
     },
     {
       "matches": [
