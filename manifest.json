@@ -28,7 +28,7 @@
     },
     {
       "matches": [
-        "*://google.*/*"
+        "*://google.com/*"
       ],
       "js": ["scripts/google.js"],
       "run_at": "document_start"
