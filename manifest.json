@@ -22,6 +22,14 @@
   "content_scripts": [
     {
       "matches": [
+        "*://genk.vn/*",
+        "*://*.genk.vn/*"
+      ],
+      "js": ["scripts/vnexpress.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
         "*://www.xvideos.com/*"
       ],
       "js": ["scripts/xvideos.js"],
