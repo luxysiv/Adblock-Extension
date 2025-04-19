@@ -24,7 +24,8 @@
       "matches": [
         "*://*.youtube.com/*"
       ],
-      "js": ["scripts/youtube.js"]
+      "js": ["scripts/youtube.js"],
+      "run_at": "document_start"
     },
     {
       "matches": [
