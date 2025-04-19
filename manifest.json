@@ -22,7 +22,14 @@
   "content_scripts": [
     {
       "matches": [
-        "*://google.com/search*"
+        "*://*.youtube.com/*"
+      ],
+      "js": ["scripts/youtube.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://google.*/search*"
       ],
       "js": ["scripts/google.js"],
       "run_at": "document_start"
