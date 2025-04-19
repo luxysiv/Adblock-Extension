@@ -22,6 +22,13 @@
   "content_scripts": [
     {
       "matches": [
+        "*://tinhte.vn/*"
+      ],
+      "js": ["scripts/tinhte.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
         "*://genk.vn/*",
         "*://*.genk.vn/*"
       ],
