@@ -24,12 +24,11 @@
       "matches": [
         "*://*.youtube.com/*"
       ],
-      "js": ["scripts/youtube.js"],
-      "run_at": "document_start"
+      "js": ["scripts/youtube.js"]
     },
     {
       "matches": [
-        "*://google.*/search*"
+        "*://google.*/*"
       ],
       "js": ["scripts/google.js"],
       "run_at": "document_start"
