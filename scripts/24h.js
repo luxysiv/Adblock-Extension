@@ -1,7 +1,5 @@
-const style = document.createElement('style');
-style.type = 'text/css';
+const style = document.createElement("style");
 style.textContent = `
-  /* Các selector cố định */
   [id*="banner_duoi_tin_so_6"],
   [id*="div_inpage_banner"],
   [id*="banner-inpage"],
@@ -15,8 +13,9 @@ style.textContent = `
   article:has(a[rel="sponsored"]),
   section[id*="box_4t1_trang_trong"],
   [id="div_danh_cho_phai_dep_cot_phai"],
-  section.module3:has(header a[title="eva.vn"]) {
-    display: none !important;
+  section.module3:has(header a[title="eva.vn"])
+  {
+    display: none;
   }
 `;
-document.head.appendChild(style);
+(document.head || document.documentElement).appendChild(style);
