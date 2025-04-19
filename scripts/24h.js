@@ -1,20 +1,13 @@
 const style = document.createElement("style");
 style.textContent = `
-  [id*="banner_duoi_tin_so_6"],
-  [id*="div_inpage_banner"],
-  [id*="banner-inpage"],
-  [class*="m_banner_show"],
-  [class*="footer-24h-lhqc"],
-  [id*="ADS_"][id*="container"],
-  [class*="module_"][class*="_ads"],
-  [id*="google_ads_iframe"][id*="mobile"],
-  section:has(.dcpd-eva-list),
-  aside[class*="ttdn"],
-  article:has(a[rel="sponsored"]),
-  section[id*="box_4t1_trang_trong"],
-  [id="div_danh_cho_phai_dep_cot_phai"],
-  section.module3:has(header a[title="eva.vn"]),
-  .col:has(a[rel="sponsored"])
+  #background_bg_link,
+  #subRightAboveHome,
+  .adv-24h-mid,
+  .col:has(a[rel="nofollow"]),
+  .col:has(a[rel="sponsored"]),
+  .fixad300x600,
+  [id^="ADS_"],
+  .module3
   {
     display: none;
   }
