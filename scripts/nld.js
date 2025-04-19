@@ -1,6 +1,6 @@
 const style = document.createElement("style");
 style.textContent = `
-  .banner-top
+  div[class="ads-top"]
   {
     display: none;
   }
