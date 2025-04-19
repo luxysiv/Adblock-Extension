@@ -22,6 +22,13 @@
   "content_scripts": [
     {
       "matches": [
+        "*://voz.vn/*"
+      ],
+      "js": ["scripts/voz.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
         "*://tinhte.vn/*"
       ],
       "js": ["scripts/tinhte.js"],
