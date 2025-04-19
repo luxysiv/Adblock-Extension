@@ -22,6 +22,20 @@
   "content_scripts": [
     {
       "matches": [
+        "*://thanhnien.vn/*"
+      ],
+      "js": ["scripts/thanhnien.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://nld.com.vn/*"
+      ],
+      "js": ["scripts/nld.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
         "*://voz.vn/*"
       ],
       "js": ["scripts/voz.js"],
