@@ -13,7 +13,8 @@ style.textContent = `
   article:has(a[rel="sponsored"]),
   section[id*="box_4t1_trang_trong"],
   [id="div_danh_cho_phai_dep_cot_phai"],
-  section.module3:has(header a[title="eva.vn"])
+  section.module3:has(header a[title="eva.vn"]),
+  .col:has(a[rel="sponsored"])
   {
     display: none;
   }
