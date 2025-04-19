@@ -1,6 +1,5 @@
 {
   "phimmoichill": "phimmoichill.js",
-  "youtube.com": "youtube.js",
   "phimnhanh": "phimnhanh.js",
   "truyensex": "truyensex.js",
   "animevietsub": "animevietsub.js",
@@ -20,7 +19,6 @@
   "apkmirror.com": "apkmirror.js",
   "uptodown.com": "uptodown.js",
   "soha.vn": "soha.js",
-  "google.com": "google.js",
   "ohaytv": {
     "domains": [
       "motchill",
