@@ -7,7 +7,9 @@ style.textContent = `
   .col:has(a[rel="sponsored"]),
   .fixad300x600,
   [id^="ADS_"],
-  .module3
+  .module3,
+  section:has(.dcpd-eva-list),
+  aside[class*="ttdn"]
   {
     display: none;
   }
