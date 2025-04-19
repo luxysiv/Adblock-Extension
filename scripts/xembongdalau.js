@@ -1,6 +1,6 @@
 setTimeout(() => {
   const s = document.createElement("style");
-  s.textContent = `
+  style.textContent = `
     .d-sm-none,
     [class="casters"],
     [class="introduce"],
@@ -26,5 +26,5 @@ setTimeout(() => {
       visibility: hidden !important;
     }
   `;
-  (document.head || document.documentElement).appendChild(s);
+  (document.head || document.documentElement).appendChild(style);
 }, 0);
