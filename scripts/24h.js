@@ -1,15 +1,11 @@
 const style = document.createElement("style");
 style.textContent = `
-  #background_bg_link,
-  #subRightAboveHome,
-  .adv-24h-mid,
   .col:has(a[rel="nofollow"]),
   .col:has(a[rel="sponsored"]),
-  .fixad300x600,
-  [id^="ADS_"],
-  .module3,
+  aside[class="col-300"],
+  section[id^="ADS_"],
   section:has(.dcpd-eva-list),
-  aside[class*="ttdn"]
+  aside[class*="ttdn-24h"]
   {
     display: none;
   }
