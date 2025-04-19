@@ -22,20 +22,6 @@
   "content_scripts": [
     {
       "matches": [
-        "*://*.youtube.com/*"
-      ],
-      "js": ["scripts/youtube.js"],
-      "run_at": "document_start"
-    },
-    {
-      "matches": [
-        "*://google.*/search*"
-      ],
-      "js": ["scripts/google.js"],
-      "run_at": "document_start"
-    },
-    {
-      "matches": [
         "*://thanhnien.vn/*"
       ],
       "js": ["scripts/thanhnien.js"],
