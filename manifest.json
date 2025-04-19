@@ -79,6 +79,13 @@
     },
     {
       "matches": [
+        "*://www.24h.com.vn/*"
+      ],
+      "js": ["scripts/24h.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
         "*://vnexpress.net/*",
         "*://*.vnexpress.net/*"
       ],
