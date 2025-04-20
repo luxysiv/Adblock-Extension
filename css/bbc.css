@@ -1,0 +1,4 @@
+[data-testid*="ad-unit"] 
+{
+  display: none !important;
+}
