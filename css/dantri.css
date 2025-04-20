@@ -1,0 +1,10 @@
+[id^="mobile-home-native-ads"],
+#mobile-home-top-page,
+#bannerMasthead,
+#mobile-top-page,
+.article-business,
+#swiper-business,
+.sidebar,
+.poll.page-home {
+  display: none !important;
+}
