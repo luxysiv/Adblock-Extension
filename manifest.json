@@ -31,7 +31,7 @@
       "matches": [
         "*://www.google.com/search*"
       ],
-      "js": ["scripts/google.js"],
+      "css": ["css/google.css"],
       "run_at": "document_start"
     },
     {
@@ -95,7 +95,7 @@
       "matches": [
         "*://www.24h.com.vn/*"
       ],
-      "js": ["scripts/24h.js"],
+      "css": ["css/24h.css"],
       "run_at": "document_start"
     },
     {
