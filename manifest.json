@@ -22,12 +22,6 @@
   "content_scripts": [
     {
       "matches": [
-        "*://*.youtube.com/*"
-      ],
-      "js": ["scripts/youtube.js"]
-    },
-    {
-      "matches": [
         "*://www.google.com/search*"
       ],
       "js": ["scripts/google.js"],
