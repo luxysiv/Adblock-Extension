@@ -1,0 +1,9 @@
+/* CSS to hide specific elements */
+
+.div-hide-on-open,
+#ads-news-holder,
+[id^="admzone"],
+.sh_bigright.sct,
+[class^="mgauto clearfix"] {
+  display: none !important;
+}
