@@ -1,113 +1,121 @@
 (function () {
-    'use strict';
+    document.addEventListener('DOMContentLoaded', () => {
+        function skipAd() {
+            let video = null;
+            const fineScrubber = document.querySelector('.ytp-fine-scrubbing');
 
-    const skipButtonSelectors = [
-        '.ytp-skip-ad-button',
-        '.ytp-ad-skip-button',
-        '.ytp-ad-skip-button-modern',
-        '.ytp-ad-survey-answer-button',
-        '.ytp-ad-skip-button-container'
-    ];
+            if (window.location.pathname.startsWith('/shorts/')) return;
 
-    let video = null;
-    let currentVideoTime = 0;
-    let pausedByUser = false;
-    let isTabBlurred = false;
-    let allowPauseTimeout = 0;
+            const moviePlayer = document.querySelector('#movie_player');
 
-    function getCurrentVideoId() {
-        return new URLSearchParams(location.search).get('v');
-    }
+            if (moviePlayer) {
+                hasAd = moviePlayer.classList.contains('ad-showing');
+                video = moviePlayer.querySelector('video.html5-main-video');
 
-    async function replaceCurrentVideo() {
-        const start = Math.floor(currentVideoTime);
-        for (let i = 0; i < 8; i++) {
-            await new Promise(res => setTimeout(res, 500));
-            const videoId = getCurrentVideoId();
-            const player = document.querySelector('#ytd-player');
-            if (video && !video.src && videoId && player?.loadVideoWithPlayerVars) {
-                player.loadVideoWithPlayerVars({ videoId, start });
-            }
-        }
-    }
+                if (hasAd) {
+                    const skipButton = document.querySelector(`
+                        .ytp-skip-ad-button,
+                        .ytp-ad-skip-button,
+                        .ytp-ad-skip-button-modern,
+                        .ytp-ad-survey-answer-button
+                    `);
 
-    function handlePause() {
-        if (video && !pausedByUser && !isTabBlurred && !document.hidden) {
-            video.play();
-        }
-    }
+                    if (skipButton) {
+                        skipButton.click();
+                        skipButton.remove();
+                    } else if (video && video.src) {
+                        video.currentTime = 9999;
+                    }
+                }
 
-    function allowPause() {
-        pausedByUser = true;
-        clearTimeout(allowPauseTimeout);
-        allowPauseTimeout = setTimeout(() => pausedByUser = false, 500);
-    }
-
-    function updateTime() {
-        if (video) currentVideoTime = video.currentTime;
-    }
-
-    function checkAds() {
-        if (window.location.pathname.startsWith('/shorts/')) return;
-
-        const player = document.querySelector('.html5-video-player');
-        video = document.querySelector('video');
-
-        if (player && video) {
-            const isAd = player.classList.contains('ad-showing');
-
-            if (isAd) {
-                const skipBtn = document.querySelector(skipButtonSelectors.join(', '));
-                video.muted = true;
-
-                if (skipBtn) {
-                    skipBtn.click();
-                    skipBtn.remove?.();
-                } else if (
-                    video.src &&
-                    isFinite(video.duration) &&
-                    video.duration < 60
-                ) {
-                    video.currentTime = video.duration - 0.1;
+                if (video) {
+                    video.addEventListener('pause', handleVideoPause);
+                    video.addEventListener('mouseup', allowPauseVideo);
+                    video.addEventListener('timeupdate', handleVideoTimeUpdate);
                 }
             }
 
-            video.removeEventListener('pause', handlePause);
-            video.addEventListener('pause', handlePause);
-            video.addEventListener('mouseup', allowPause);
-            video.addEventListener('timeupdate', updateTime);
+            const pieCountdown = document.querySelector('.ytp-ad-timed-pie-countdown-container');
+            if (pieCountdown) pieCountdown.remove();
+
+            const adBlockerWarningDialog = document.querySelector(
+                'tp-yt-paper-dialog:has(#feedback.ytd-enforcement-message-view-model)'
+            );
+            if (adBlockerWarningDialog) adBlockerWarningDialog.remove();
+
+            const adBlockerWarningInner = document.querySelector(
+                '.yt-playability-error-supported-renderers:has(.ytd-enforcement-message-view-model)'
+            );
+            if (adBlockerWarningInner) replaceCurrentVideo();
+
+            const adShortVideos = document.querySelectorAll(
+                'ytd-reel-video-renderer:has(.ytd-ad-slot-renderer)'
+            );
+            adShortVideos.forEach((adShortVideo) => adShortVideo.remove());
         }
 
-        // Remove common overlays and ad warnings
-        [
-            '.ytp-ad-timed-pie-countdown-container',
-            '.ytp-ad-player-overlay',
-            '.ytp-ad-overlay-container',
-            '.ytp-ad-image-overlay',
-            '.ytp-spinner',
-            '.ytp-ad-module',
-            'tp-yt-paper-dialog:has(#feedback.ytd-enforcement-message-view-model)'
-        ].forEach(sel => document.querySelector(sel)?.remove());
+        function handleVideoPause() {
+            if (video && !pausedByUser && !isTabBlurred && !document.hidden) {
+                video.play();
+            }
+        }
 
-        const adBlockerWarning = document.querySelector('.yt-playability-error-supported-renderers:has(.ytd-enforcement-message-view-model)');
-        if (adBlockerWarning) replaceCurrentVideo();
+        function allowPauseVideo() {
+            pausedByUser = true;
+            clearTimeout(allowPauseVideoTimeoutId);
+            allowPauseVideoTimeoutId = setTimeout(disallowPauseVideo, 500);
+        }
 
-        document.querySelectorAll('ytd-reel-video-renderer:has(.ytd-ad-slot-renderer)')
-            .forEach(el => el.remove());
-    }
+        function disallowPauseVideo() {
+            pausedByUser = false;
+        }
 
-    function init() {
-        setInterval(checkAds, 500);
-        checkAds();
-    }
+        function handleVideoTimeUpdate() {
+            if (hasAd || video === null) return;
+            currentVideoTime = video.currentTime;
+        }
 
-    window.addEventListener('blur', () => isTabBlurred = true);
-    window.addEventListener('focus', () => isTabBlurred = false);
+        async function replaceCurrentVideo() {
+            const start = Math.floor(currentVideoTime);
+            for (let i = 0; i < 8; i++) {
+                await waitFor(500);
+                const videoId = getCurrentVideoId();
+                const player = document.querySelector('#ytd-player');
+                if (video && !video.src && videoId && player) {
+                    player.loadVideoWithPlayerVars({ videoId, start });
+                }
+            }
+        }
 
-    if (document.readyState === 'complete' || document.readyState === 'interactive') {
-        init();
-    } else {
-        window.addEventListener('DOMContentLoaded', init, { once: true });
-        window.addEventListener('pageshow', init, { once: true });
-    }
+        function getCurrentVideoId() {
+            const params = new URLSearchParams(location.search);
+            return params.get('v');
+        }
+
+        function waitFor(millis) {
+            return new Promise((resolve) => setTimeout(resolve, millis));
+        }
+
+        if (window.MutationObserver) {
+            const observer = new MutationObserver(skipAd);
+            observer.observe(document.body, {
+                attributes: true,
+                attributeFilter: ['class', 'src'],
+                childList: true,
+                subtree: true,
+            });
+        } else {
+            setInterval(skipAd, 500);
+        }
+
+        let video = null;
+        let hasAd = false;
+        let currentVideoTime = 0;
+        let pausedByUser = false;
+        let isTabBlurred = false;
+        let allowPauseVideoTimeoutId = 0;
+
+        window.addEventListener('blur', () => (isTabBlurred = true));
+        window.addEventListener('focus', () => (isTabBlurred = false));
+    });
 })();
