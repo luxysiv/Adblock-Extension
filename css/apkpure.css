@@ -1,5 +1,4 @@
-/* CSS for apkpure.com and apkpure.net */
-
+/* apkpure.com */
 .right_apkpure.module.aegon,
 .ad-title.js-ad-slot > .ad-box,
 .container.details > .js-ad-slot > .ad-box,
@@ -15,13 +14,18 @@ main > .js-ad-slot,
 .dl-ref.aegon-down-link,
 .ad-box-wrap--top.ad-box-wrap.js-ad-slot > .ad-box,
 .ad-box-wrap--embed.ad-box-wrap.js-ad-slot > .ad-box,
+.adsbygoogle,
+.ad-box,
+.aegon-down-item,
 
 /* apkpure.net */
 .banner-container > .auto-container,
+.fast-download-start-btn.btn,
 .app-info > .ad-adsense.js-ad-slot,
 .module.ad-adsense.js-ad-slot,
 .aegon-card,
 .ad-adsense.js-ad-slot,
-.auto-container.footer-banner-container {
+.auto-container.footer-banner-container,
+.download.telegram-btn.mt-large {
   display: none !important;
 }
