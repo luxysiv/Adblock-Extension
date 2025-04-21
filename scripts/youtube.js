@@ -1,27 +1,6 @@
 (function () {
     'use strict';
 
-    const cssSelectors = [
-        '.video-ads.ytp-ad-module',
-        '.ytp-ad-overlay-container',
-        'ytd-ad-slot-renderer',
-        '#masthead-ad',
-        'ytd-rich-item-renderer:has(.ytd-ad-slot-renderer)',
-        'ytd-rich-section-renderer:has(.ytd-statement-banner-renderer)',
-        'tp-yt-paper-dialog:has(yt-mealbar-promo-renderer)',
-        'ytd-popup-container:has(a[href="/premium"])',
-        'yt-mealbar-promo-renderer',
-        '#related #player-ads',
-        '#related ytd-ad-slot-renderer',
-        'ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"]',
-        'ytm-companion-ad-renderer',
-        'ad-slot-renderer',
-        '.yt-playability-error-supported-renderers',
-        'tp-yt-paper-dialog:has(#feedback.ytd-enforcement-message-view-model)',
-        'ytd-reel-video-renderer:has(.ytd-ad-slot-renderer)',
-        '.ytp-ad-timed-pie-countdown-container'
-    ];
-
     const skipButtonSelectors = [
         '.ytp-skip-ad-button',
         '.ytp-ad-skip-button',
@@ -35,12 +14,6 @@
     let pausedByUser = false;
     let isTabBlurred = false;
     let allowPauseTimeout = 0;
-
-    function injectCSS() {
-        const style = document.createElement('style');
-        style.textContent = cssSelectors.join(', ') + ' { display: none !important; }';
-        document.documentElement.appendChild(style);
-    }
 
     function getCurrentVideoId() {
         return new URLSearchParams(location.search).get('v');
@@ -91,7 +64,7 @@
                     skipBtn.click();
                     skipBtn.remove?.();
                 } else if (video.src) {
-                    video.currentTime = video.duration; // tua hết quảng cáo
+                    video.currentTime = video.duration;
                 }
             }
 
@@ -101,7 +74,6 @@
             video.addEventListener('timeupdate', updateTime);
         }
 
-        // Cleanup quảng cáo
         document.querySelector('.ytp-ad-timed-pie-countdown-container')?.remove();
         document.querySelector('tp-yt-paper-dialog:has(#feedback.ytd-enforcement-message-view-model)')?.remove();
 
@@ -113,7 +85,6 @@
     }
 
     function init() {
-        injectCSS();
         setInterval(checkAds, 500);
         checkAds();
     }
@@ -125,6 +96,6 @@
         init();
     } else {
         window.addEventListener('DOMContentLoaded', init, { once: true });
-        window.addEventListener('pageshow', init, { once: true }); // xử lý bfcache
+        window.addEventListener('pageshow', init, { once: true });
     }
 })();
