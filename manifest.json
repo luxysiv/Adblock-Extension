@@ -23,7 +23,7 @@
     {
       "matches": [
         "*://www.douyin.com/*",
-        "*:/live.douyin.com/*"
+        "*://live.douyin.com/*"
       ],
       "css": ["css/douyin.css"],
       "run_at": "document_start"
