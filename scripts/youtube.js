@@ -82,12 +82,16 @@
 
         if (player && video) {
             const isAd = player.classList.contains('ad-showing');
+
             if (isAd) {
                 const skipBtn = document.querySelector(skipButtonSelectors.join(', '));
                 video.muted = true;
+
                 if (skipBtn) {
                     skipBtn.click();
                     skipBtn.remove?.();
+                } else if (video.src) {
+                    video.currentTime = video.duration; // tua hết quảng cáo
                 }
             }
 
@@ -97,7 +101,7 @@
             video.addEventListener('timeupdate', updateTime);
         }
 
-        // Cleanup ad UIs
+        // Cleanup quảng cáo
         document.querySelector('.ytp-ad-timed-pie-countdown-container')?.remove();
         document.querySelector('tp-yt-paper-dialog:has(#feedback.ytd-enforcement-message-view-model)')?.remove();
 
@@ -121,6 +125,6 @@
         init();
     } else {
         window.addEventListener('DOMContentLoaded', init, { once: true });
-        window.addEventListener('pageshow', init, { once: true }); // bfcache restore
+        window.addEventListener('pageshow', init, { once: true }); // xử lý bfcache
     }
 })();
