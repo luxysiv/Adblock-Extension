@@ -22,6 +22,14 @@
   "content_scripts": [
     {
       "matches": [
+        "*://soha.vn/*",
+        "*://m.soha.vn/*"
+      ],
+      "css": ["css/soha.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
         "*://www.apkmirror.com/*"
       ],
       "css": ["css/apkmirror.css"],
