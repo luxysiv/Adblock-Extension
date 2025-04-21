@@ -1,8 +1,8 @@
 setTimeout(() => {
   const style = document.createElement("style");
-  style.textContent = `
+  style.textContent = `   
     [src*="cloud.anycastapnic.com/"][src$=".gif"],
-    [class^="css-"].MuiStack-root a[href*="888"]
+    [class^="css-"].MuiBox-root > [href*="https://www"]
     {
       display: none !important;
       visibility: hidden !important;
