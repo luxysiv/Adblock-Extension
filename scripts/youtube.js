@@ -63,7 +63,7 @@
                 if (skipBtn) {
                     skipBtn.click();
                     skipBtn.remove?.();
-                } else if (video.src) {
+                } else if (video.src && isFinite(video.duration)) {
                     video.currentTime = video.duration;
                 }
             }
@@ -85,7 +85,7 @@
     }
 
     function init() {
-        setInterval(checkAds, 500);
+        setInterval(checkAds, 10);
         checkAds();
     }
 
