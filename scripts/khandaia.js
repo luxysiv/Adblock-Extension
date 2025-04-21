@@ -2,7 +2,8 @@ setTimeout(() => {
   const style = document.createElement("style");
   style.textContent = `   
     [src*="cloud.anycastapnic.com/"][src$=".gif"],
-    [href^="https://www.az888.be/"]
+    [href="https://az888.be"],
+    [href="/top-nha-cai"]
     {
       display: none !important;
       visibility: hidden !important;
