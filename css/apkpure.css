@@ -1,0 +1,8 @@
+[class^="js-ad-slot ad-adsense"],
+[class="aegon-card"],
+[class="footer-banner-content"],
+[class="auto-container"],
+[class="content"]
+{
+  display: none !important;
+}
