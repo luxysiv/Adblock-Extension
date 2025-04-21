@@ -63,8 +63,12 @@
                 if (skipBtn) {
                     skipBtn.click();
                     skipBtn.remove?.();
-                } else if (video.src && isFinite(video.duration)) {
-                    video.currentTime = video.duration;
+                } else if (
+                    video.src &&
+                    isFinite(video.duration) &&
+                    video.duration < 60
+                ) {
+                    video.currentTime = video.duration - 0.1;
                 }
             }
 
@@ -74,8 +78,16 @@
             video.addEventListener('timeupdate', updateTime);
         }
 
-        document.querySelector('.ytp-ad-timed-pie-countdown-container')?.remove();
-        document.querySelector('tp-yt-paper-dialog:has(#feedback.ytd-enforcement-message-view-model)')?.remove();
+        // Remove common overlays and ad warnings
+        [
+            '.ytp-ad-timed-pie-countdown-container',
+            '.ytp-ad-player-overlay',
+            '.ytp-ad-overlay-container',
+            '.ytp-ad-image-overlay',
+            '.ytp-spinner',
+            '.ytp-ad-module',
+            'tp-yt-paper-dialog:has(#feedback.ytd-enforcement-message-view-model)'
+        ].forEach(sel => document.querySelector(sel)?.remove());
 
         const adBlockerWarning = document.querySelector('.yt-playability-error-supported-renderers:has(.ytd-enforcement-message-view-model)');
         if (adBlockerWarning) replaceCurrentVideo();
@@ -85,7 +97,7 @@
     }
 
     function init() {
-        setInterval(checkAds, 10);
+        setInterval(checkAds, 500);
         checkAds();
     }
 
