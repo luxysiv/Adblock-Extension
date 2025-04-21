@@ -1,7 +1,7 @@
 setTimeout(() => {
   const style = document.createElement("style");
   style.textContent = ` 
-    [class^="css-"].MuiStack-root,
+    [class*="css-"].MuiStack-root,
     [src*="cloud.anycastapnic.com/"][src$=".gif"],
     [class^="css-"].MuiBox-root > [href*="https://www"]
     {
