@@ -1,8 +1,11 @@
-[class^="js-ad-slot ad-adsense"],
-[class="aegon-card"],
+[class^="js-ad-slot"],
+[class^="aegon-card"],
 [class="footer-banner-content"],
 [class="auto-container"],
-[class="content"]
+[class="content"],
+[class="download-vip-subscribe"],
+[id="withdraw-entrance"],
+[rel="noopener"]
 {
   display: none !important;
 }
