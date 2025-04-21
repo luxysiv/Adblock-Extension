@@ -22,6 +22,13 @@
   "content_scripts": [
     {
       "matches": [
+        "*://*.uptodown.com/*"
+      ],
+      "css": ["css/uptodown.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
         "*://apkpure.net/*",
         "*://apkpure.com/*"
       ],
