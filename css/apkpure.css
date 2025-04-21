@@ -1,11 +1,27 @@
-[class^="js-ad-slot"],
-[class^="aegon-card"],
-[class="footer-banner-content"],
-[class="auto-container"],
-[class="content"],
-[class="download-vip-subscribe"],
-[id="withdraw-entrance"],
-[rel="noopener"]
-{
+/* CSS for apkpure.com and apkpure.net */
+
+.right_apkpure.module.aegon,
+.ad-title.js-ad-slot > .ad-box,
+.container.details > .js-ad-slot > .ad-box,
+.ad-container.js-ad-slot,
+main > .js-ad-slot,
+.download-vip-subscribe,
+.fast-download-start-btn.btn,
+.download.telegram-btn.mt-large,
+.google-anno-skip.ad-card.aegon-down-item,
+.withdraw-entrance-fancy,
+.module.aegon-card,
+.telegram-btn.details.btn,
+.dl-ref.aegon-down-link,
+.ad-box-wrap--top.ad-box-wrap.js-ad-slot > .ad-box,
+.ad-box-wrap--embed.ad-box-wrap.js-ad-slot > .ad-box,
+
+/* apkpure.net */
+.banner-container > .auto-container,
+.app-info > .ad-adsense.js-ad-slot,
+.module.ad-adsense.js-ad-slot,
+.aegon-card,
+.ad-adsense.js-ad-slot,
+.auto-container.footer-banner-container {
   display: none !important;
 }
