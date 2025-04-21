@@ -1,0 +1,20 @@
+.video-ads.ytp-ad-module,
+.ytp-ad-overlay-container,
+ytd-ad-slot-renderer,
+#masthead-ad,
+ytd-rich-item-renderer:has(.ytd-ad-slot-renderer),
+ytd-rich-section-renderer:has(.ytd-statement-banner-renderer),
+tp-yt-paper-dialog:has(yt-mealbar-promo-renderer),
+ytd-popup-container:has(a[href="/premium"]),
+yt-mealbar-promo-renderer,
+#related #player-ads,
+#related ytd-ad-slot-renderer,
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+ytm-companion-ad-renderer,
+ad-slot-renderer,
+.yt-playability-error-supported-renderers,
+tp-yt-paper-dialog:has(#feedback.ytd-enforcement-message-view-model),
+ytd-reel-video-renderer:has(.ytd-ad-slot-renderer),
+.ytp-ad-timed-pie-countdown-container {
+    display: none !important;
+}
