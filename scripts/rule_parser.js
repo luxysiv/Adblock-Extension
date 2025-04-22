@@ -1,35 +1,38 @@
 const DEBUG = true;
 function debugLog(...args) {
-  if (DEBUG) console.log(...args);
+  if (DEBUG) console.log('[DEBUG]', ...args);
 }
 function debugWarn(...args) {
-  if (DEBUG) console.warn(...args);
+  console.warn('[WARN]', ...args);
 }
 function debugError(...args) {
-  if (DEBUG) console.error(...args);
+  console.error('[ERROR]', ...args);
 }
 
 /**
- * Phân tích filter list AdBlock chỉ chứa block rules
+ * Phân tích filter list AdBlock sang DNR rules (bản đầy đủ)
  * @param {string} filterListText 
  * @returns {Promise<Array>}
  */
 export async function parseFilterList(filterListText) {
   const lines = filterListText.split(/\r?\n/);
   const rules = [];
-  const defaultResourceTypes = ["script", "image", "stylesheet", "font", "media"];
+  const defaultResourceTypes = [
+    "script", "image", "stylesheet", "font", 
+    "media", "websocket", "xmlhttprequest"
+  ];
 
   let ruleId = 1;
   try {
     const res = await fetch(chrome.runtime.getURL("rule_resources/rules.json"));
     const staticRules = await res.json();
     ruleId = staticRules.reduce((max, r) => Math.max(max, r.id || 0), 0) + 1;
-    debugLog(`>> [INIT] Bắt đầu từ rule ID: ${ruleId}`);
+    debugLog(`Bắt đầu từ rule ID: ${ruleId}`);
   } catch (e) {
-    debugWarn(">> [INIT] Không tìm thấy rules.json, bắt đầu từ ID 1");
+    debugWarn("Không tìm thấy rules.json, bắt đầu từ ID 1");
   }
 
-  debugLog(`>> [PARSE] Đang xử lý ${lines.length} dòng...`);
+  debugLog(`Đang xử lý ${lines.length} dòng...`);
   let skipped = 0, blocked = 0;
 
   for (const line of lines) {
@@ -43,10 +46,14 @@ export async function parseFilterList(filterListText) {
 
     // Tách phần lọc và options
     const [filterRaw, ...optionsParts] = trimmed.split('$');
-    const options = optionsParts.join('$').split(',').map(o => o.trim());
+    const options = optionsParts.join('$').split(',').map(o => o.trim().toLowerCase());
 
-    // Giữ nguyên pattern gốc, chỉ xử lý dấu ^ ở cuối
-    let urlFilter = filterRaw.trim().replace(/\^$/, "");
+    // Chuẩn hóa URL filter
+    let urlFilter = filterRaw.trim()
+      .replace(/\^/g, "")       // Loại bỏ tất cả dấu ^
+      .replace(/\*/g, "*")      // Chuẩn hóa wildcard
+      .replace(/^\|\|/, "*://") // Chuyển ||domain → *://domain
+      .replace(/^\|/, "");      // Bỏ | ở đầu
 
     // Tạo điều kiện cơ bản
     const condition = {
@@ -77,12 +84,22 @@ export async function parseFilterList(filterListText) {
         const excluded = [];
 
         domains.forEach(d => {
-          if (d.startsWith('~')) excluded.push(d.slice(1));
-          else included.push(d);
+          const domain = d.replace(/^\*\./, '').replace(/^~/, '');
+          if (d.startsWith('~')) {
+            excluded.push(domain);
+          } else {
+            included.push(domain);
+          }
         });
 
-        if (included.length) condition.initiatorDomains = included;
-        if (excluded.length) condition.excludedInitiatorDomains = excluded;
+        if (included.length) {
+          condition.initiatorDomains = included;
+          debugLog(`Áp dụng cho domains: ${included.join(', ')}`);
+        }
+        if (excluded.length) {
+          condition.excludedInitiatorDomains = excluded;
+          debugLog(`Loại trừ domains: ${excluded.join(', ')}`);
+        }
       }
     }
 
@@ -96,15 +113,16 @@ export async function parseFilterList(filterListText) {
 
     rules.push(rule);
     blocked++;
-    debugLog(`>> [RULE] BLOCK ID ${rule.id}: ${urlFilter}`);
+    debugLog(`Tạo BLOCK rule ID ${rule.id}: ${urlFilter}`);
   }
 
-  debugLog(`>> [DONE] Hoàn thành: ${rules.length} block rules (${skipped} skipped)`);
+  debugLog(`Hoàn thành: ${blocked} block rules, ${skipped} dòng bỏ qua`);
   return rules;
 }
 
 /**
- * Cập nhật dynamic rules lên Chrome (giữ nguyên như cũ)
+ * Cập nhật dynamic rules lên Chrome
+ * @param {Array} rules 
  */
 export async function updateRules(rules) {
   const MAX_RULES = chrome.declarativeNetRequest.MAX_NUMBER_OF_DYNAMIC_AND_SESSION_RULES || 5000;
@@ -114,8 +132,8 @@ export async function updateRules(rules) {
     // Xóa rules cũ
     const existingRules = await chrome.declarativeNetRequest.getDynamicRules();
     const existingIds = existingRules.map(r => r.id);
-    if (existingIds.length > 0) {
-      debugLog(`>> [CLEAN] Đang xóa ${existingIds.length} rules cũ...`);
+    if (existingIds.length) {
+      debugLog(`Đang xóa ${existingIds.length} rules cũ...`);
       await chrome.declarativeNetRequest.updateDynamicRules({
         removeRuleIds: existingIds
       });
@@ -125,22 +143,22 @@ export async function updateRules(rules) {
     const BATCH_SIZE = 100;
     for (let i = 0; i < toAdd.length; i += BATCH_SIZE) {
       const batch = toAdd.slice(i, i + BATCH_SIZE);
-      debugLog(`>> [ADD] Đang thêm rules ${i + 1}-${Math.min(i + BATCH_SIZE, toAdd.length)}...`);
+      debugLog(`Thêm rules ${i + 1}-${i + batch.length}...`);
       await chrome.declarativeNetRequest.updateDynamicRules({
         addRules: batch
       });
-      await new Promise(resolve => setTimeout(resolve, 50));
+      await new Promise(r => setTimeout(r, 50));
     }
 
-    debugLog(`>> [SUCCESS] Đã cập nhật ${toAdd.length} block rules thành công`);
+    debugLog(`Đã cập nhật ${toAdd.length} rules thành công`);
     await chrome.storage.local.set({ ruleCount: toAdd.length });
 
-    // Ẩn badge nếu có
+    // Cập nhật UI
     if (chrome.action?.setBadgeText) {
       await chrome.action.setBadgeText({ text: "" });
     }
   } catch (error) {
-    debugError(">> [ERROR] Lỗi khi cập nhật rules:", error);
+    debugError("Lỗi khi cập nhật rules:", error);
     if (chrome.action?.setBadgeText) {
       await chrome.action.setBadgeText({ text: "ERR" });
       await chrome.action.setBadgeBackgroundColor({ color: "#FF0000" });
