@@ -1,85 +1,65 @@
-// URL contains dynamic rules
-const DYNAMIC_RULES_URL = "https://raw.githubusercontent.com/luxysiv/update-domains/refs/heads/main/dnr-lang-vi.json";
+import { parseFilterList, updateRules } from './scripts/rule_parser.js';
 
-// Function to load rules from URL
-async function fetchDynamicRules() {
-    try {
-        const response = await fetch(DYNAMIC_RULES_URL);
-        if (!response.ok) {
-            throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-        return await response.json();
-    } catch (error) {
-        console.error("Failed to fetch dynamic rules:", error);
-        return [];
+const FILTER_URL = chrome.runtime.getURL('list/filters.txt');
+
+// Badge hiển thị trạng thái
+const setBadge = async (text = '', color = '#008000') => {
+  await chrome.action.setBadgeText({ text });
+  await chrome.action.setBadgeBackgroundColor({ color });
+};
+
+// Fetch & parse bộ lọc
+async function fetchAndParseFilter() {
+  const res = await fetch(FILTER_URL);
+  if (!res.ok) throw new Error(`Failed to fetch filter: ${res.status}`);
+  const text = await res.text();
+  const rules = await parseFilterList(text);
+  return { rules, text };
+}
+
+// Khởi tạo extension
+async function initialize() {
+  console.log('[Adblock] Init started');
+  try {
+    await setBadge('...');
+
+    const { rules, text } = await fetchAndParseFilter();
+
+    // So sánh hash để tránh load lại không cần thiết
+    const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    const hashHex = Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+    const { lastHash } = await chrome.storage.local.get('lastHash');
+    if (hashHex === lastHash) {
+      console.log('[Adblock] No changes in filter list');
+      await setBadge('');
+      return;
     }
+
+    console.log(`[Adblock] Preparing to add ${rules.length} rules`);
+
+    await updateRules(rules);
+    await chrome.storage.local.set({ ruleCount: rules.length, lastHash: hashHex });
+
+    console.log(`[Adblock] Loaded ${rules.length} rules`);
+    await setBadge('ON', '#008000');
+
+  } catch (err) {
+    console.error('[Adblock] Init failed:', err);
+    await setBadge('ERR', '#FF0000');
+  }
 }
 
-// Dynamic rules update function
-async function updateDynamicRules() {
-    try {
-        // Get the number of static rules to determine the starting ID
-        const staticRulesCount = await chrome.declarativeNetRequest.getAvailableStaticRuleCount();
-        const startingId = staticRulesCount + 1;
-
-        // Get dynamic rules from URL
-        const fetchedDynamicRules = await fetchDynamicRules();
-
-        // Get current dynamic rules (if any)
-        const existingDynamicRules = await chrome.declarativeNetRequest.getDynamicRules();
-
-        // Remove duplicate ID rules
-        const dynamicRules = fetchedDynamicRules.map((rule, index) => {
-            const id = startingId + index; // Create new ID
-            return { ...rule, id }; // Assign new ID to rule
-        });
-
-        // Remove current rules
-        const existingRuleIds = existingDynamicRules.map(rule => rule.id);
-        if (existingRuleIds.length > 0) {
-            await chrome.declarativeNetRequest.updateDynamicRules({
-                removeRuleIds: existingRuleIds,
-                addRules: [],
-            });
-        }
-
-        // Add new dynamic rules
-        await chrome.declarativeNetRequest.updateDynamicRules({
-            addRules: dynamicRules,
-        });
-
-        console.log("Dynamic rules updated successfully!");
-    } catch (error) {
-        console.error("Failed to update dynamic rules:", error);
-    }
-}
-
-// Function to check and update if necessary
-async function updateDynamicRulesDaily() {
-    const today = new Date().toISOString().split("T")[0]; // Lấy ngày hiện tại (YYYY-MM-DD)
-    chrome.storage.local.get(["lastUpdateDate"], async (result) => {
-        const lastUpdateDate = result.lastUpdateDate || null;
-
-        if (lastUpdateDate !== today) {
-            console.log("Updating dynamic rules (daily check)...");
-            await updateDynamicRules();
-            chrome.storage.local.set({ lastUpdateDate: today }, () => {
-                console.log("Dynamic rules updated and timestamp saved.");
-            });
-        } else {
-            console.log("Dynamic rules are already updated today. Skipping update.");
-        }
-    });
-}
-
-// Listen when browser starts
-chrome.runtime.onStartup.addListener(() => {
-    console.log("Browser started. Checking daily update...");
-    updateDynamicRulesDaily();
+// Chỉ khởi chạy khi extension được cài đặt
+chrome.runtime.onInstalled.addListener(() => {
+  console.log('[Adblock] Installed');
+  initialize();
 });
 
-// Listen when extensions are installed or updated
-chrome.runtime.onInstalled.addListener(() => {
-    console.log("Extension installed or updated. Forcing rules update...");
-    updateDynamicRules();
+// Cho phép reload rules thủ công qua message (nếu cần)
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (msg.action === 'reloadRules') {
+    initialize().then(() => sendResponse({ success: true }));
+    return true;
+  }
+  return false;
 });
