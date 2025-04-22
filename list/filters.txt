@@ -5,10 +5,12 @@
 ||blogger.googleusercontent.com/img/b/*728x90.gif
 ||i.imgur.com/*.gif$domain=phimmoiday.net
 ||lh3.googleusercontent.com^$domain=animevietsub.page
-||phimnhua.xyz/push/*.gif
-||phimnhua.xyz/push/*.jpg
+||https://phamhuyen.shop/*pop*.js^$script
+||phimnhua.*/push/*.gif
+||phimnhua.*/push/*.jpg
 ||truyensex*/anh/
 /ads/popup
+||vietsubtv.*/banner/*.gif$image
 /btag.min.js$third-party
 /js/popunder*.js
 /shopunder*.js
