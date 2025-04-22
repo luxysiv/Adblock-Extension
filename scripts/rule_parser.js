@@ -79,24 +79,27 @@ export async function parseFilterList(filterListText) {
         condition.domainType = 'firstParty';
       }
       else if (opt.startsWith('domain=')) {
-        const domains = opt.slice(7).split('|');
+        const domainPart = opt.slice(7); // Bỏ "domain="
+        const domains = domainPart.split('|').map(d => d.trim());
+        
         const included = [];
         const excluded = [];
 
         domains.forEach(d => {
-          const domain = d.replace(/^\*\./, '').replace(/^~/, '');
+          const cleanDomain = d.replace(/^(\*\.|~)/, '');
           if (d.startsWith('~')) {
-            excluded.push(domain);
+            excluded.push(cleanDomain);
           } else {
-            included.push(domain);
+            included.push(cleanDomain);
           }
         });
 
-        if (included.length) {
+        if (included.length > 0) {
           condition.initiatorDomains = included;
           debugLog(`Áp dụng cho domains: ${included.join(', ')}`);
         }
-        if (excluded.length) {
+        
+        if (excluded.length > 0) {
           condition.excludedInitiatorDomains = excluded;
           debugLog(`Loại trừ domains: ${excluded.join(', ')}`);
         }
