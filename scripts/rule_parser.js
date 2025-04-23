@@ -33,7 +33,7 @@ export async function parseFilterList(filterListText) {
   }
 
   debugLog(`Đang xử lý ${lines.length} dòng...`);
-  let skipped = 0, blocked = 0;
+  let skipped = 0, blocked = 0, redirected = 0;
 
   for (const line of lines) {
     const trimmed = line.trim();
@@ -48,18 +48,22 @@ export async function parseFilterList(filterListText) {
     const [filterRaw, ...optionsParts] = trimmed.split('$');
     const options = optionsParts.join('$').split(',').map(o => o.trim().toLowerCase());
 
-    // Chuẩn hóa URL filter
-    let urlFilter = filterRaw.trim()
-      .replace(/\^/g, "")       // Loại bỏ tất cả dấu ^
-      .replace(/\*/g, "*")      // Chuẩn hóa wildcard
-      .replace(/^\|\|/, "*://") // Chuyển ||domain → *://domain
-      .replace(/^\|/, "");      // Bỏ | ở đầu
+    // Kiểm tra regex pattern
+    const isRegex = filterRaw.startsWith('/') && filterRaw.endsWith('/') && filterRaw.length > 2;
+    let condition = { resourceTypes: [...defaultResourceTypes] };
+    let redirectResource = null;
 
-    // Tạo điều kiện cơ bản
-    const condition = {
-      urlFilter: urlFilter,
-      resourceTypes: [...defaultResourceTypes]
-    };
+    // Xử lý pattern
+    if (isRegex) {
+      condition.regexFilter = filterRaw.slice(1, -1);
+      debugLog(`Nhận diện REGEX pattern: ${condition.regexFilter}`);
+    } else {
+      condition.urlFilter = filterRaw.trim()
+        .replace(/\^/g, "")
+        .replace(/\*/g, "*")
+        .replace(/^\|\|/, "*://")
+        .replace(/^\|/, "");
+    }
 
     // Xử lý từng option
     for (const opt of options) {
@@ -72,6 +76,11 @@ export async function parseFilterList(filterListText) {
       else if (opt === 'stylesheet') {
         condition.resourceTypes = ["stylesheet"];
       }
+      else if (opt === 'xmlhttprequest') {
+        if (!condition.resourceTypes.includes("script")) {
+          condition.resourceTypes = ["xmlhttprequest"];
+        }
+      }
       else if (opt === 'third-party') {
         condition.domainType = 'thirdParty';
       }
@@ -79,7 +88,7 @@ export async function parseFilterList(filterListText) {
         condition.domainType = 'firstParty';
       }
       else if (opt.startsWith('domain=')) {
-        const domainPart = opt.slice(7); // Bỏ "domain="
+        const domainPart = opt.slice(7);
         const domains = domainPart.split('|').map(d => d.trim());
         
         const included = [];
@@ -94,15 +103,11 @@ export async function parseFilterList(filterListText) {
           }
         });
 
-        if (included.length > 0) {
-          condition.initiatorDomains = included;
-          debugLog(`Áp dụng cho domains: ${included.join(', ')}`);
-        }
-        
-        if (excluded.length > 0) {
-          condition.excludedInitiatorDomains = excluded;
-          debugLog(`Loại trừ domains: ${excluded.join(', ')}`);
-        }
+        if (included.length) condition.initiatorDomains = included;
+        if (excluded.length) condition.excludedInitiatorDomains = excluded;
+      }
+      else if (opt.startsWith('redirect=')) {
+        redirectResource = opt.slice(9);
       }
     }
 
@@ -110,16 +115,23 @@ export async function parseFilterList(filterListText) {
     const rule = {
       id: ruleId++,
       priority: 1,
-      action: { type: "block" },
+      action: redirectResource 
+        ? { 
+            type: "redirect",
+            redirect: { 
+              extensionPath: `rule_resources/redirects/${redirectResource}` 
+            }
+          }
+        : { type: "block" },
       condition: condition
     };
 
     rules.push(rule);
-    blocked++;
-    debugLog(`Tạo BLOCK rule ID ${rule.id}: ${urlFilter}`);
+    redirectResource ? redirected++ : blocked++;
+    debugLog(`Tạo ${redirectResource ? 'REDIRECT' : 'BLOCK'} rule ID ${rule.id}`);
   }
 
-  debugLog(`Hoàn thành: ${blocked} block rules, ${skipped} dòng bỏ qua`);
+  debugLog(`Hoàn thành: ${blocked} block, ${redirected} redirect, ${skipped} skipped`);
   return rules;
 }
 
