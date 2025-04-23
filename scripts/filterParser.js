@@ -134,7 +134,7 @@ export async function convertAdblockToDNRRules(filterListText, startingId = 1) {
       condition
     };
 
-    log(`[Line ${i + 1}] Rule created:`, rule);
+    log(`[Line ${i + 1}] Rule created (ID: ${rule.id}):`, rule);
     rules.push(rule);
   }
 
