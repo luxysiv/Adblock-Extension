@@ -8,7 +8,7 @@
 ||phimnhua.*/push/*.gif
 ||phimnhua.*/push/*.jpg
 ||truyensex*/anh/
-|i.imgur.com/*.gif$domain=phimmoiday.net | phimmoi.sale
+||i.imgur.com/*.gif$domain=phimmoiday.net | phimmoi.sale
 /ads/popup
 ||vietsubtv.*/banner/*.gif$image
 /btag.min.js$third-party
