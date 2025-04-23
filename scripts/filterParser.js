@@ -37,7 +37,7 @@ export async function convertAdblockToDNRRules(filterListText, startingId = 1) {
       !line ||                                // empty line
       /^(!|@@|#|.*##|.*#@#)/.test(line) ||     // comment, whitelist, cosmetic rule
       line === '/' ||                         // just a slash
-      /^\s*.*\s*$/.test(line)              // metadata like [Adblock Plus 2.0]
+      /^\s*\[.*\]\s*$/.test(line)              // metadata like [Adblock Plus 2.0]
     ) continue;
 
     const [rawFilter, ...optParts] = line.split('$');
