@@ -1,4 +1,4 @@
-import { convertAdblockToDNRRules } from './lib/filterParser.js';
+import { convertAdblockToDNRRules } from './scripts/filterParser.js';
 
 const RULE_LIMIT = 30000;
 
