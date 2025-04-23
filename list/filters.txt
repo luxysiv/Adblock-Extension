@@ -4,7 +4,7 @@
 ||api.anime3s.com/*/728-x-90.gif
 ||blogger.googleusercontent.com/img/b/*728x90.gif
 ||lh3.googleusercontent.com^$domain=animevietsub.page
-||https://phamhuyen.shop/*pop*.js^$script
+||phamhuyen.shop/*pop*.js^$script
 ||phimnhua.*/push/*.gif
 ||phimnhua.*/push/*.jpg
 ||truyensex*/anh/
