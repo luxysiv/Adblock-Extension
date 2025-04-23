@@ -12,7 +12,19 @@ const defaultResourceTypes = [
 const resourceTypeMap = new Set(defaultResourceTypes);
 
 function convertToDNRUrlFilter(filter) {
-  return filter.trim(); // keep ||, |, ^ if any
+  let trimmed = filter.trim();
+
+  if (trimmed.startsWith('||https://')) {
+    trimmed = '||' + trimmed.slice(10);
+  } else if (trimmed.startsWith('||http://')) {
+    trimmed = '||' + trimmed.slice(9);
+  } else if (trimmed.startsWith('|https://')) {
+    trimmed = '|' + trimmed.slice(9);
+  } else if (trimmed.startsWith('|http://')) {
+    trimmed = '|' + trimmed.slice(8);
+  }
+
+  return trimmed; // keep ||, |, ^ if any
 }
 
 function fixInvalidRegex(rawRegex) {
