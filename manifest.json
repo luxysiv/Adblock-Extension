@@ -17,7 +17,7 @@
     "128": "icon.png"
   },
   "background": {
-    "service_worker": "lib/background.js",
+    "service_worker": "background.js",
     "type": "module"
   },
   "content_scripts": [
@@ -175,7 +175,7 @@
     },
     {
       "matches": ["<all_urls>"],
-      "js": ["lib/content.js"],
+      "js": ["content.js"],
       "run_at": "document_start"
     }
   ],
