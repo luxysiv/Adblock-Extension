@@ -119,7 +119,7 @@ export async function parseFilterList(filterListText) {
         ? { 
             type: "redirect",
             redirect: { 
-              extensionPath: `rule_resources/redirects/${redirectResource}` 
+              url: chrome.runtime.getURL(`/rule_resources/redirects/${redirectResource}`)
             }
           }
         : { type: "block" },
