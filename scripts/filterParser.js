@@ -52,6 +52,15 @@ function fixInvalidRegex(rawRegex) {
   return fixed;
 }
 
+function isIgnoredLine(line) {
+  return (
+    !line ||                                         // empty line
+    /^(!|@@|#|.*##|.*#@#|.*#\?#)/.test(line) ||      // comment, whitelist, cosmetic rule
+    line === '/' ||                                  // just a slash
+    /^\s*\[.*\]\s*$/.test(line)                      // metadata like [Adblock Plus 2.0]
+  );
+}
+
 export async function convertAdblockToDNRRules(filterListText, startingId = 1) {
   const lines = filterListText.split(/\r?\n/);
   const rules = [];
@@ -61,12 +70,7 @@ export async function convertAdblockToDNRRules(filterListText, startingId = 1) {
     const rawLine = lines[i];
     const line = rawLine.trim();
 
-    if (
-      !line ||                                         // empty line
-      /^(!|@@|#|.*##|.*#@#|.*#\?#)/.test(line) ||      // comment, whitelist, cosmetic rule
-      line === '/' ||                                  // just a slash
-      /^\s*\[.*\]\s*$/.test(line)                      // metadata like [Adblock Plus 2.0]
-    ) continue;
+    if (isIgnoredLine(line)) continue;
 
     const [rawFilter, ...optParts] = line.split('$');
     const options = optParts.join('$').split(',').map(o => o.trim().toLowerCase());
