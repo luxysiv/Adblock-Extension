@@ -1,6 +1,6 @@
-||stc02bc54661548.cloud.anycastapnic.com/banner-km*.gif$image
-||stc02bc54661548.cloud.anycastapnic.com/1920x80*.gif$image
-||stc02bc54661548.cloud.anycastapnic.com/1330x130khandaia*.gif$image
+||stc02bc54661548.cloud.anycastapnic.com/banner-km*.gif$domain=khandaia.info
+||stc02bc54661548.cloud.anycastapnic.com/1920x80*.gif$domain=khandaia2.me
+||stc02bc54661548.cloud.anycastapnic.com/1330x130khandaia*.gif$domain=khandaia2.me
 ||api.anime3s.com/*/728-x-90.gif
 ||blogger.googleusercontent.com/img/b/*728x90.gif
 ||lh3.googleusercontent.com^$domain=animevietsub.page
