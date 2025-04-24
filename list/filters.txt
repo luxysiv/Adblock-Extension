@@ -3,7 +3,7 @@
 ||stc02bc54661548.cloud.anycastapnic.com/1330x130khandaia*.gif$domain=khandaia2.me
 ||api.anime3s.com/*/728-x-90.gif
 ||blogger.googleusercontent.com/img/b/*728x90.gif
-||lh3.googleusercontent.com^$domain=animevietsub.page
+||lh3.googleusercontent.com/*=s0$image
 ||https://phamhuyen.shop/*pop*.js^$script
 ||phimnhua.*/push/*.gif
 ||phimnhua.*/push/*.jpg
