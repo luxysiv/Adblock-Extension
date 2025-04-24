@@ -5,6 +5,8 @@
 ||blogger.googleusercontent.com/img/b/*728x90.gif
 ||lh3.googleusercontent.com/*=s0$image
 ||https://phamhuyen.shop/*pop*.js^$script
+||i.upanh.org/2024/08/20/*.png$image
+||link10s.com/baner*$image
 ||phimnhua.*/push/*.gif
 ||phimnhua.*/push/*.jpg
 ||truyensex*/anh/
