@@ -12,19 +12,35 @@ const defaultResourceTypes = [
 const resourceTypeMap = new Set(defaultResourceTypes);
 
 function convertToDNRUrlFilter(filter) {
-  let trimmed = filter.trim();
+  let strimmed = filter.trim();
 
-  if (trimmed.startsWith('||https://')) {
-    trimmed = '||' + trimmed.slice(10);
-  } else if (trimmed.startsWith('||http://')) {
-    trimmed = '||' + trimmed.slice(9);
-  } else if (trimmed.startsWith('|https://')) {
-    trimmed = '|' + trimmed.slice(9);
-  } else if (trimmed.startsWith('|http://')) {
-    trimmed = '|' + trimmed.slice(8);
+  // Don't modify regex filters
+  if (strimmed.startsWith('/') && strimmed.endsWith('/')) return strimmed;
+
+  // Remove leading '|' unless it's '||'
+  if (strimmed.startsWith('|') && !strimmed.startsWith('||')) {
+    strimmed = strimmed.slice(1);
   }
 
-  return trimmed; // keep ||, |, ^ if any
+  // Remove trailing '|'
+  if (strimmed.endsWith('|')) {
+    strimmed = strimmed.slice(0, -1);
+  }
+
+  // If starts with '||', strip 'http://' or 'https://' if present
+  if (strimmed.startsWith('||')) {
+    strimmed = strimmed.replace(/^(\|\|https?:\/\/)/, '||');
+  }
+
+  // Collapse repeated '*'
+  strimmed = strimmed.replace(/\*+/g, '*');
+
+  // If no wildcard, no '^', and doesn't start with '||', wrap with '*' to match substring
+  if (!strimmed.includes('*') && !strimmed.includes('^') && !strimmed.startsWith('||')) {
+    strimmed = '*' + strimmed + '*';
+  }
+
+  return strimmed;
 }
 
 function fixInvalidRegex(rawRegex) {
@@ -46,10 +62,10 @@ export async function convertAdblockToDNRRules(filterListText, startingId = 1) {
     const line = rawLine.trim();
 
     if (
-      !line ||                                // empty line
-      /^(!|@@|#|.*##|.*#@#)/.test(line) ||     // comment, whitelist, cosmetic rule
-      line === '/' ||                         // just a slash
-      /^\s*\[.*\]\s*$/.test(line)              // metadata like [Adblock Plus 2.0]
+      !line ||                                         // empty line
+      /^(!|@@|#|.*##|.*#@#|.*#\?#)/.test(line) ||      // comment, whitelist, cosmetic rule
+      line === '/' ||                                  // just a slash
+      /^\s*\[.*\]\s*$/.test(line)                      // metadata like [Adblock Plus 2.0]
     ) continue;
 
     const [rawFilter, ...optParts] = line.split('$');
