@@ -4,81 +4,212 @@
   <meta charset="UTF-8">
   <title>AdBlock Rules Manager</title>
   <style>
+    :root {
+      --primary-color: #4361ee;
+      --secondary-color: #3f37c9;
+      --success-color: #4cc9f0;
+      --danger-color: #f72585;
+      --light-color: #f8f9fa;
+      --dark-color: #212529;
+      --border-color: #e0e0e0;
+      --text-color: #333;
+      --text-light: #6c757d;
+      --font-main: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    
     body {
       width: 400px;
       height: 500px;
       margin: 0;
-      padding: 10px;
-      font-family: Arial, sans-serif;
+      padding: 0;
+      font-family: var(--font-main);
       font-size: 14px;
+      color: var(--text-color);
+      background-color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     }
+    
+    .container {
+      padding: 16px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    
     .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #ddd;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
     }
+    
+    .header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+    
+    #ruleCount {
+      font-size: 13px;
+      background-color: var(--primary-color);
+      color: white;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-weight: 500;
+    }
+    
     .buttons {
       display: flex;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 16px;
     }
+    
     button {
-      padding: 8px 12px;
-      background: #4CAF50;
+      padding: 8px 16px;
+      background: var(--primary-color);
       color: white;
       border: none;
-      border-radius: 4px;
+      border-radius: 6px;
       cursor: pointer;
+      font-weight: 500;
+      font-size: 13px;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     }
+    
+    button:hover {
+      background: var(--secondary-color);
+      transform: translateY(-1px);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    }
+    
+    button:active {
+      transform: translateY(0);
+    }
+    
     button:disabled {
-      background: #cccccc;
+      background: #adb5bd;
       cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
     }
+    
     button#updateBtn {
-      background: #2196F3;
+      background: var(--primary-color);
     }
+    
     .status {
-      margin-bottom: 10px;
-      padding: 8px;
-      background: #f5f5f5;
-      border-radius: 4px;
+      margin-bottom: 16px;
+      padding: 12px;
+      background: var(--light-color);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-light);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
     }
+    
+    .status span {
+      color: var(--text-color);
+      font-weight: 500;
+    }
+    
     .log-container {
-      height: 380px;
+      flex-grow: 1;
       overflow-y: auto;
-      border: 1px solid #ddd;
-      padding: 8px;
-      background: #f9f9f9;
-      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      padding: 12px;
+      background: #ffffff;
+      border-radius: 8px;
       white-space: pre-wrap;
-      font-family: monospace;
+      font-family: var(--font-mono);
       font-size: 12px;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
     }
+    
     .log-entry {
-      margin-bottom: 4px;
-      line-height: 1.4;
+      margin-bottom: 6px;
+      line-height: 1.5;
+      padding: 4px 0;
+      border-bottom: 1px dashed #f0f0f0;
+    }
+    
+    .log-entry:last-child {
+      border-bottom: none;
+    }
+    
+    .log-entry.info {
+      color: var(--primary-color);
+    }
+    
+    .log-entry.success {
+      color: #2ecc71;
+    }
+    
+    .log-entry.warning {
+      color: #f39c12;
+    }
+    
+    .log-entry.error {
+      color: var(--danger-color);
+    }
+    
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8;
+    }
+    
+    /* Animation for status updates */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    #updateStatus {
+      margin-top: 8px;
+      font-weight: 500;
+      animation: fadeIn 0.3s ease;
     }
   </style>
 </head>
 <body>
-  <div class="header">
-    <h2>AdBlock Rules</h2>
-    <span id="ruleCount">0 rules</span>
+  <div class="container">
+    <div class="header">
+      <h2>AdBlock Rules Manager</h2>
+      <span id="ruleCount">0 rules</span>
+    </div>
+    
+    <div class="buttons">
+      <button id="updateBtn">Update Rules</button>
+    </div>
+    
+    <div class="status">
+      <div>Last updated: <span id="lastUpdated">Never</span></div>
+      <div id="updateStatus"></div>
+    </div>
+    
+    <div class="log-container" id="logContainer">
+      <div class="log-entry info">Welcome to AdBlock Rules Manager</div>
+      <div class="log-entry">Ready to update rules...</div>
+    </div>
   </div>
-  
-  <div class="buttons">
-    <button id="updateBtn">Update Rules</button>
-  </div>
-  
-  <div class="status">
-    Last updated: <span id="lastUpdated">Never</span>
-    <div id="updateStatus"></div>
-  </div>
-  
-  <div class="log-container" id="logContainer"></div>
   
   <script src="popup.js"></script>
 </body>
