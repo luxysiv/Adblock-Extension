@@ -61,7 +61,7 @@ function isIgnoredLine(line) {
   );
 }
 
-export async function convertAdblockToDNRRules(filterListText, startingId = 1) {
+export async function convertAdblockToDNRRules(filterListText, startingId = 1, logFn = null) {
   const lines = filterListText.split(/\r?\n/);
   const rules = [];
   let id = startingId;
@@ -153,6 +153,9 @@ export async function convertAdblockToDNRRules(filterListText, startingId = 1) {
         : { type: "block" },
       condition
     };
+
+    // Log the rule if logFn is provided
+    if (logFn) logFn(i + 1, rule);
 
     log(`[Line ${i + 1}] Rule created (ID: ${rule.id}):`, rule);
     rules.push(rule);
