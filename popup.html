@@ -5,6 +5,7 @@
   <title>AdBlock Rules Manager</title>
   <style>
     :root {
+      /* Light theme colors */
       --primary-color: #4361ee;
       --secondary-color: #3f37c9;
       --success-color: #4cc9f0;
@@ -14,8 +15,31 @@
       --border-color: #e0e0e0;
       --text-color: #333;
       --text-light: #6c757d;
+      --background-color: #ffffff;
+      --card-bg: #ffffff;
+      --scrollbar-thumb: #c1c1c1;
+      --scrollbar-track: #f1f1f1;
+      
+      /* Fonts */
       --font-main: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
       --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    
+    /* Dark theme colors */
+    [data-theme="dark"] {
+      --primary-color: #4895ef;
+      --secondary-color: #4361ee;
+      --success-color: #4cc9f0;
+      --danger-color: #f72585;
+      --light-color: #2b2d42;
+      --dark-color: #f8f9fa;
+      --border-color: #444;
+      --text-color: #e9ecef;
+      --text-light: #adb5bd;
+      --background-color: #1a1a2e;
+      --card-bg: #16213e;
+      --scrollbar-thumb: #555;
+      --scrollbar-track: #2a2a3a;
     }
     
     body {
@@ -26,13 +50,13 @@
       font-family: var(--font-main);
       font-size: 14px;
       color: var(--text-color);
-      background-color: #ffffff;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      background-color: var(--background-color);
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
     
     .container {
       padding: 16px;
-      height: 100%;
+      height: calc(100% - 32px);
       display: flex;
       flex-direction: column;
     }
@@ -62,10 +86,16 @@
       font-weight: 500;
     }
     
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    
     .buttons {
       display: flex;
       gap: 10px;
-      margin-bottom: 16px;
     }
     
     button {
@@ -98,10 +128,6 @@
       box-shadow: none;
     }
     
-    button#updateBtn {
-      background: var(--primary-color);
-    }
-    
     .status {
       margin-bottom: 16px;
       padding: 12px;
@@ -122,7 +148,7 @@
       overflow-y: auto;
       border: 1px solid var(--border-color);
       padding: 12px;
-      background: #ffffff;
+      background: var(--card-bg);
       border-radius: 8px;
       white-space: pre-wrap;
       font-family: var(--font-mono);
@@ -134,7 +160,7 @@
       margin-bottom: 6px;
       line-height: 1.5;
       padding: 4px 0;
-      border-bottom: 1px dashed #f0f0f0;
+      border-bottom: 1px dashed var(--border-color);
     }
     
     .log-entry:last-child {
@@ -163,17 +189,17 @@
     }
     
     ::-webkit-scrollbar-track {
-      background: #f1f1f1;
+      background: var(--scrollbar-track);
       border-radius: 4px;
     }
     
     ::-webkit-scrollbar-thumb {
-      background: #c1c1c1;
+      background: var(--scrollbar-thumb);
       border-radius: 4px;
     }
     
     ::-webkit-scrollbar-thumb:hover {
-      background: #a8a8a8;
+      background: var(--primary-color);
     }
     
     /* Animation for status updates */
@@ -187,6 +213,96 @@
       font-weight: 500;
       animation: fadeIn 0.3s ease;
     }
+    
+    /* Theme toggle switch */
+    .theme-switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+    
+    .theme-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 24px;
+    }
+    
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    
+    input:checked + .slider {
+      background-color: var(--primary-color);
+    }
+    
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+    
+    /* Loading spinner */
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Tooltip */
+    .tooltip {
+      position: relative;
+      display: inline-block;
+    }
+    
+    .tooltip .tooltiptext {
+      visibility: hidden;
+      width: 120px;
+      background-color: var(--dark-color);
+      color: var(--light-color);
+      text-align: center;
+      border-radius: 6px;
+      padding: 5px;
+      position: absolute;
+      z-index: 1;
+      bottom: 125%;
+      left: 50%;
+      margin-left: -60px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      font-size: 12px;
+    }
+    
+    .tooltip:hover .tooltiptext {
+      visibility: visible;
+      opacity: 1;
+    }
   </style>
 </head>
 <body>
@@ -196,8 +312,22 @@
       <span id="ruleCount">0 rules</span>
     </div>
     
-    <div class="buttons">
-      <button id="updateBtn">Update Rules</button>
+    <div class="controls">
+      <div class="buttons">
+        <button id="updateBtn">
+          <span id="updateText">Update Rules</span>
+          <span id="updateSpinner" class="spinner" style="display: none;"></span>
+        </button>
+        <button id="clearLogsBtn" class="tooltip">
+          Clear Logs
+          <span class="tooltiptext">Clear all log messages</span>
+        </button>
+      </div>
+      
+      <label class="theme-switch">
+        <input type="checkbox" id="themeToggle">
+        <span class="slider"></span>
+      </label>
     </div>
     
     <div class="status">
@@ -212,5 +342,31 @@
   </div>
   
   <script src="popup.js"></script>
+  <script>
+    // Theme toggle functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const themeToggle = document.getElementById('themeToggle');
+      
+      // Check for saved theme preference or use preferred color scheme
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        themeToggle.checked = true;
+      }
+      
+      // Listen for theme toggle changes
+      themeToggle.addEventListener('change', function() {
+        if (this.checked) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          localStorage.setItem('theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('theme', 'light');
+        }
+      });
+    });
+  </script>
 </body>
 </html>
