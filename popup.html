@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>AdBlock Rules Manager</title>
+  <style>
+    body {
+      width: 400px;
+      height: 500px;
+      margin: 0;
+      padding: 10px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+    .buttons {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 8px 12px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+    }
+    button#updateBtn {
+      background: #2196F3;
+    }
+    .status {
+      margin-bottom: 10px;
+      padding: 8px;
+      background: #f5f5f5;
+      border-radius: 4px;
+    }
+    .log-container {
+      height: 380px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      padding: 8px;
+      background: #f9f9f9;
+      border-radius: 4px;
+      white-space: pre-wrap;
+      font-family: monospace;
+      font-size: 12px;
+    }
+    .log-entry {
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>AdBlock Rules</h2>
+    <span id="ruleCount">0 rules</span>
+  </div>
+  
+  <div class="buttons">
+    <button id="updateBtn">Update Rules</button>
+  </div>
+  
+  <div class="status">
+    Last updated: <span id="lastUpdated">Never</span>
+    <div id="updateStatus"></div>
+  </div>
+  
+  <div class="log-container" id="logContainer"></div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
