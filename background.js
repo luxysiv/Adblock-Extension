@@ -19,7 +19,7 @@ async function updateDNRFromOnlineFile() {
     logUpdate('Filter list downloaded successfully');
     
     logUpdate('Converting AdBlock rules to DNR rules...');
-    const allRules = await convertAdblockToDNRRules(text, 1);
+    const allRules = await convertAdblockToDNRRules(text, 1, logRuleCreated);
     const rules = allRules.slice(0, RULE_LIMIT);
     logUpdate(`Converted ${allRules.length} total rules, using ${rules.length} (limit: ${RULE_LIMIT})`);
 
@@ -67,6 +67,12 @@ function logUpdate(message) {
   const logEntry = `[${timestamp}] ${message}`;
   updateLogs.push(logEntry);
   console.log(logEntry);
+}
+
+// Log the details of each rule created during conversion
+function logRuleCreated(line, rule) {
+  updateLogs.push(`[DNR Parser] [Line ${line}] Rule created (ID: ${rule.id}):`, rule);
+  console.log(`[DNR Parser] [Line ${line}] Rule created (ID: ${rule.id}):`, rule);
 }
 
 chrome.runtime.onInstalled.addListener(() => {

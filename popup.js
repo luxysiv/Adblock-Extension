@@ -31,8 +31,10 @@ async function loadData() {
     chrome.runtime.sendMessage({ action: 'getLogs' }, resolve);
   });
 
+  // Update metadata
   if (data.lastUpdated) {
-    lastUpdatedEl.textContent = new Date(data.lastUpdated).toLocaleString();
+    const date = new Date(data.lastUpdated);
+    lastUpdatedEl.textContent = date.toLocaleString();
   } else {
     lastUpdatedEl.textContent = 'Never';
   }
@@ -41,24 +43,23 @@ async function loadData() {
     ruleCountEl.textContent = `${data.ruleCount} rules`;
   }
 
+  // Update logs
   logContainer.innerHTML = '';
   if (data.logs && data.logs.length > 0) {
     data.logs.forEach(log => {
       const logEntry = document.createElement('div');
       logEntry.className = 'log-entry';
 
-      if (typeof log === 'object') {
-        const pretty = JSON.stringify(log, null, 2)
-          .replace(/ /g, '&nbsp;')
-          .replace(/\n/g, '<br>');
-        logEntry.innerHTML = `[DNR Parser] [Line ${log.line}] Rule created (ID: ${log.rule.id}):<br>${pretty}`;
+      // Check if log entry is an object with an 'id' property before trying to access it
+      if (log && log.id) {
+        logEntry.textContent = `[Line ${log.line}] Rule created (ID: ${log.id}): ${JSON.stringify(log)}`;
       } else {
-        logEntry.textContent = log;
+        logEntry.textContent = log; // If it's not an object with 'id', display it as it is
       }
 
       logContainer.appendChild(logEntry);
     });
-
+    // Scroll to bottom
     logContainer.scrollTop = logContainer.scrollHeight;
   }
 }
