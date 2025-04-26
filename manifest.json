@@ -208,7 +208,7 @@
       "48": "icon.png",
       "128": "icon.png"
     },
-  "default_popup": "popup.html"
+  "default_popup": "page/popup.html"
   },
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"
