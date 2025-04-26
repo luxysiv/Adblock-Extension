@@ -2,7 +2,7 @@ const DEBUG = true;
 
 function log(...args) { if (DEBUG) console.log('[DNR Parser]', ...args); }
 function warn(...args) { console.warn('[WARN]', ...args); }
-function error(...args) { console.error('[ERROR]', ...args); }
+function logError(...args) { console.error('[ERROR]', ...args); }
 
 const defaultResourceTypes = [
   "script", "image", "stylesheet", "font",
@@ -11,31 +11,54 @@ const defaultResourceTypes = [
 
 const resourceTypeMap = new Set(defaultResourceTypes);
 
+async function getMaxRuleId() {
+  try {
+    const rulesUrl = chrome.runtime.getURL('rule_resources/rules.json');
+    const response = await fetch(`${rulesUrl}?t=${Date.now()}`);
+    
+    if (!response.ok) {
+      console.log('rules.json not found or invalid response');
+      return 0;
+    }
+    
+    const rules = await response.json();
+    
+    if (!Array.isArray(rules) || rules.length === 0) {
+      console.log('rules.json is empty');
+      return 0;
+    }
+    
+    const maxId = rules.reduce((max, rule) => 
+      rule.id && rule.id > max ? rule.id : max, 0);
+    
+    console.log(`Max rule ID found: ${maxId}`);
+    return maxId;
+    
+  } catch (err) {
+    console.log('Error loading rules.json, using default ID 0:', err);
+    return 0;
+  }
+}
+
 function convertToDNRUrlFilter(filter) {
   let strimmed = filter.trim();
 
-  // Don't modify regex filters
   if (strimmed.startsWith('/') && strimmed.endsWith('/')) return strimmed;
 
-  // Remove leading '|' unless it's '||'
   if (strimmed.startsWith('|') && !strimmed.startsWith('||')) {
     strimmed = strimmed.slice(1);
   }
 
-  // Remove trailing '|'
   if (strimmed.endsWith('|')) {
     strimmed = strimmed.slice(0, -1);
   }
 
-  // If starts with '||', strip 'http://' or 'https://' if present
   if (strimmed.startsWith('||')) {
     strimmed = strimmed.replace(/^(\|\|https?:\/\/)/, '||');
   }
 
-  // Collapse repeated '*'
   strimmed = strimmed.replace(/\*+/g, '*');
 
-  // If no wildcard, no '^', and doesn't start with '||', wrap with '*' to match substring
   if (!strimmed.includes('*') && !strimmed.includes('^') && !strimmed.startsWith('||')) {
     strimmed = '*' + strimmed + '*';
   }
@@ -54,17 +77,28 @@ function fixInvalidRegex(rawRegex) {
 
 function isIgnoredLine(line) {
   return (
-    !line ||                                         // empty line
-    /^(!|@@|#|.*##|.*#@#|.*#\?#)/.test(line) ||      // comment, whitelist, cosmetic rule
-    line === '/' ||                                  // just a slash
-    /^\s*\[.*\]\s*$/.test(line)                      // metadata like [Adblock Plus 2.0]
+    !line ||
+    /^(!|@@|#|.*##|.*#@#|.*#\?#)/.test(line) ||
+    line === '/' ||
+    /^\s*\[.*\]\s*$/.test(line)
   );
 }
 
-export async function convertAdblockToDNRRules(filterListText, startingId = 1, logFn = null) {
+export async function convertAdblockToDNRRules(filterListText, startingId = null, logFn = null) {
   const lines = filterListText.split(/\r?\n/);
   const rules = [];
+  
   let id = startingId;
+  if (id === null) {
+    try {
+      const maxId = await getMaxRuleId();
+      id = maxId + 1;
+      log(`Starting dynamic rule IDs from ${id} (max existing ID: ${maxId})`);
+    } catch (err) {
+      logError('Failed to get max rule ID, defaulting to starting from 1:', err);
+      id = 1;
+    }
+  }
 
   for (let i = 0; i < lines.length; i++) {
     const rawLine = lines[i];
@@ -79,15 +113,14 @@ export async function convertAdblockToDNRRules(filterListText, startingId = 1, l
     let condition = {};
     let redirect = null;
 
-    // Handling urlFilter or regexFilter
     if (isRegex) {
       try {
         let regexBody = rawFilter.slice(1, -1);
         regexBody = fixInvalidRegex(regexBody);
-        new RegExp(regexBody); // validate regex
+        new RegExp(regexBody);
         condition.regexFilter = regexBody;
       } catch (e) {
-        error(`Invalid regex at line ${i + 1}: ${rawFilter}`, e);
+        logError(`Invalid regex at line ${i + 1}: ${rawFilter}`, e);
         continue;
       }
     } else {
@@ -154,9 +187,7 @@ export async function convertAdblockToDNRRules(filterListText, startingId = 1, l
       condition
     };
 
-    // Log the rule if logFn is provided
     if (logFn) logFn(i + 1, rule);
-
     log(`[Line ${i + 1}] Rule created (ID: ${rule.id}):`, rule);
     rules.push(rule);
   }
