@@ -4,7 +4,6 @@ const RULE_LIMIT = 30000;
 const BATCH_SIZE = 500;
 const FILTER_LIST_URL = 'https://raw.githubusercontent.com/luxysiv/ABPVN-txt/refs/heads/main/adblock.txt';
 
-// Enhanced log storage with structured data
 let logs = [{
   message: 'AdBlock Rules Manager initialized',
   type: 'info',
@@ -13,7 +12,6 @@ let logs = [{
 
 async function updateDNRFromOnlineFile() {
   try {
-    // Clear old logs but keep the initialization message
     logs = logs.slice(0, 1);
     addLog('Starting update process...', 'info');
     
@@ -25,7 +23,11 @@ async function updateDNRFromOnlineFile() {
     addLog('Filter list downloaded successfully', 'success');
     
     addLog('Converting AdBlock rules to DNR rules...', 'info');
-    const allRules = await convertAdblockToDNRRules(text, 1, logRuleCreated);
+    const allRules = await convertAdblockToDNRRules(text, null, logRuleCreated)
+      .catch(err => {
+        throw new Error(`Rule conversion failed: ${err.message}`);
+      });
+    
     const rules = allRules.slice(0, RULE_LIMIT);
     addLog(`Converted ${allRules.length} total rules, using ${rules.length} (limit: ${RULE_LIMIT})`, 'info');
 
@@ -77,7 +79,6 @@ function addLog(message, type = 'info') {
   };
   logs.push(logEntry);
   
-  // Keep only the last 200 logs to prevent memory issues
   if (logs.length > 200) {
     logs = logs.slice(-200);
   }
@@ -85,7 +86,6 @@ function addLog(message, type = 'info') {
   console.log(`[${type.toUpperCase()}] ${message}`);
 }
 
-// Log the details of each rule created during conversion
 function logRuleCreated(line, rule) {
   addLog(`Rule created from line ${line} (ID: ${rule.id})`, 'info');
   console.log(`[DNR Parser] Rule created from line ${line} (ID: ${rule.id}):`, rule);
@@ -105,18 +105,16 @@ async function clearLogs() {
   return { success: true };
 }
 
-// Extension lifecycle events
 chrome.runtime.onInstalled.addListener(() => {
   addLog('Extension installed', 'info');
   updateDNRFromOnlineFile();
 });
 
-// Handle messages from popup and other parts of the extension
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   switch (request.action) {
     case 'updateRules':
       updateDNRFromOnlineFile().then(sendResponse);
-      return true; // indicates async response
+      return true;
       
     case 'getLogs':
       chrome.storage.local.get(['logs', 'lastUpdated', 'ruleCount'], (data) => {
