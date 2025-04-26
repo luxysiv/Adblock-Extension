@@ -55,17 +55,26 @@ async function updateDNRFromOnlineFile() {
       lastUpdated: new Date().toISOString(),
       logs: logs
     });
-    
+
+    // Show temporary badge
     await chrome.action.setBadgeText({ text: rules.length.toString() });
     await chrome.action.setBadgeBackgroundColor({ color: "#4361ee" });
+    setTimeout(() => {
+      chrome.action.setBadgeText({ text: "" });
+    }, 5000);
+
     addLog(`Update completed successfully! Total rules: ${rules.length}`, 'success');
-    
     return { success: true, ruleCount: rules.length };
   } catch (err) {
     console.error('[DNR ERROR]', err);
     addLog(`Update failed: ${err.message}`, 'error');
+
     await chrome.action.setBadgeText({ text: "ERR" });
     await chrome.action.setBadgeBackgroundColor({ color: "#F00" });
+    setTimeout(() => {
+      chrome.action.setBadgeText({ text: "" });
+    }, 5000);
+
     await saveExtensionData({ logs: logs });
     return { success: false, error: err.message };
   }
