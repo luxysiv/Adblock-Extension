@@ -1,3 +1,5 @@
-[id^="ads-adv_"] {
-    display: none !important;
+[id^="ads-adv_"],
+[id^="mobile_qc_"]
+{
+  display: none !important;
 }
