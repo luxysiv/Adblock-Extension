@@ -1,5 +1,4 @@
-[id^="ads-adv_"],
-[id^="mobile_qc_"]
+[id^="ads-adv_"]
 {
   display: none !important;
 }
