@@ -23,7 +23,8 @@
   "content_scripts": [
     {
       "matches": [
-        "*://bongda.com.vn/*"
+        "*://bongda.com.vn/*",
+        "*://bongda.wap.vn/*"
       ],
       "css": ["css/bongda.css"],
       "run_at": "document_start"
