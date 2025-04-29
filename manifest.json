@@ -23,13 +23,6 @@
   "content_scripts": [
     {
       "matches": [
-        "*://bongda.com.vn/*"
-      ],
-      "css": ["css/bongda.css"],
-      "run_at": "document_start"
-    },
-    {
-      "matches": [
         "*://www.douyin.com/*",
         "*://live.douyin.com/*"
       ],
