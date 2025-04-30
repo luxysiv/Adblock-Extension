@@ -1,61 +1,43 @@
-(function() {
-    const originalOpen = window.open;
-    window.open = function(url) {
-        if (url && url.includes('pop')) {
-            console.log('[Blocked] Popup:', url);
-            return null;
+// Hide ads with CSS
+const css = `
+    .catfish-img {
+        display: none !important;
+    }
+`;
+const style = document.createElement('style');
+style.textContent = css;
+document.documentElement.appendChild(style);
+
+// Lock localStorage and sessionStorage values
+(function () {
+    const popupKey = "popupLastOpened";
+    const popupValue = 253402300799000;
+    localStorage.setItem(popupKey, popupValue);
+
+    // Ghi đè localStorage.setItem để chặn ghi đè giá trị popupLastOpened
+    const originalLocalSetItem = localStorage.setItem;
+    localStorage.setItem = function (key, value) {
+        if (key === popupKey) {
+            console.log("Blocked overwrite of popupLastOpened");
+            return;
         }
-        return originalOpen.apply(window, arguments);
+        return originalLocalSetItem.apply(this, arguments);
     };
 
-    document.querySelectorAll('script').forEach(script => {
-        if (script.textContent.toLowerCase().includes('popup')) {
-            script.remove();
-            console.log('[Blocked] Removed existing popup script');
-        }
-    });
-
-    const observer = new MutationObserver(mutations => {
-        mutations.forEach(mutation => {
-            mutation.addedNodes.forEach(node => {
-                if (node.nodeName === 'SCRIPT') {
-                    const scriptContent = node.textContent.toLowerCase();
-                    const scriptSrc = node.src?.toLowerCase() || '';
-                    
-                    if (scriptContent.includes('popup') || scriptSrc.includes('popup')) {
-                        node.remove();
-                        console.log('[Blocked] Prevented new popup script:', node.src || 'inline-script');
-                    }
-                }
-            });
-        });
-    });
-
-    observer.observe(document.documentElement, {
-        childList: true,
-        subtree: true
-    });
-
-    const originalEval = window.eval;
-    window.eval = function(code) {
-        if (code.toLowerCase().includes('popup')) {
-            console.log('[Blocked] eval() with popup code');
-            return null;
-        }
-        return originalEval.apply(this, arguments);
+    // Ghi đè sessionStorage.getItem để luôn trả về "true" cho popupOpened
+    const originalSessionGetItem = sessionStorage.getItem;
+    sessionStorage.getItem = function (key) {
+        if (key === "popupOpened") return "true";
+        return originalSessionGetItem.call(this, key);
     };
 
-    const originalFunction = window.Function;
-    window.Function = function() {
-        const args = [...arguments];
-        const code = args.pop()?.toLowerCase() || '';
-        
-        if (code.includes('popup')) {
-            console.log('[Blocked] Function() with popup code');
-            return function() {};
+    // Ghi đè sessionStorage.setItem để chặn lưu popupOpened
+    const originalSessionSetItem = sessionStorage.setItem;
+    sessionStorage.setItem = function (key, value) {
+        if (key === "popupOpened") {
+            console.log("Blocked write to popupOpened");
+            return;
         }
-        return originalFunction.apply(this, args.concat(code));
+        return originalSessionSetItem.call(this, key, value);
     };
-
-    console.log('Anti-popup script injected successfully!');
 })();
