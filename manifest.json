@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AdBlock Extension",
-  "version": "2.1.3",
+  "version": "2.2.0",
   "description": "Blocks ads dynamically based on domain & hide elements immediately.",
   "author": "luxysiv",
   "permissions": [
@@ -176,6 +176,11 @@
     {
       "matches": ["<all_urls>"],
       "js": ["content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["scripts/popup.js"],
       "run_at": "document_start"
     }
   ],
