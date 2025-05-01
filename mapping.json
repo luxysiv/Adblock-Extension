@@ -14,14 +14,6 @@
   "tv3dhay": "tv3dhay.js",
   "phimnhua": "phimnhua.js",
   "vietsubtv": "vietsubtv.js",
-  "ohaytv": {
-    "domains": [
-      "motchill",
-      "motchiill",
-      "ohaytv"
-    ],
-    "script": "motchill.js"
-  },
   "hoathinh3d": {
     "domains": [
       "hh3d",
@@ -39,12 +31,5 @@
       "xoilac",
       "banhkhuc"],
     "script": "xembongdalau.js"
-  },
-  "phimmoi": {
-    "domains": [
-      "phimmoi.",
-      "phimmoiday",
-      "daophimtrung"],
-    "script": "phimmoi.js"
   }
 }
