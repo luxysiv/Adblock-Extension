@@ -1,4 +1,16 @@
 (function () {
+    const includedKeywords = [
+        'phimmoi.', 'ohaytv', 'motchill',
+        'motchiill'
+        
+    ];
+    const currentDomain = window.location.hostname;
+
+    if (!includedKeywords.some(keyword => currentDomain.includes(keyword))) {
+        console.log('[Blocked] Skipped on', currentDomain);
+        return;
+    }
+    
     function isPopupLikeContent(content) {
         const lower = content.toLowerCase();
         return (
