@@ -23,6 +23,13 @@
   "content_scripts": [
     {
       "matches": [
+        "*://*.xhofficial.com/*"
+      ],
+      "css": ["css/xhamster.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
         "*://www.douyin.com/*",
         "*://live.douyin.com/*"
       ],
