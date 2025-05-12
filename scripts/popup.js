@@ -1,7 +1,7 @@
 (function () {
     const includedKeywords = [
         'phimmoi.', 'ohaytv', 'motchill',
-        'motchiill'
+        'motchiill', 'vietsubtv'
         
     ];
     const currentDomain = window.location.hostname;
