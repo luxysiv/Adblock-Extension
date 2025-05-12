@@ -1,5 +1,6 @@
 // Inject CSS to hide ad elements
 const css = `
+    [id="preload"],
     #hide_catfish > a,
     #catfish_content,
     .header > div > center {
