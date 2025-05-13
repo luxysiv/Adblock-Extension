@@ -15,7 +15,8 @@
         const lower = content.toLowerCase();
         return (
             lower.includes('popup') ||
-            lower.includes('popunder')
+            lower.includes('popunder') ||
+            lower.includes('shopeelink')
         );
     }
 
