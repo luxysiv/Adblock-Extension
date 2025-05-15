@@ -16,7 +16,7 @@
         return (
             lower.includes('popup') ||
             lower.includes('popunder') ||
-            lower.includes('shopeelink')
+            lower.includes('android|webos|iphone')
         );
     }
 
