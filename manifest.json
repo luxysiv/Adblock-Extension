@@ -23,6 +23,13 @@
   "content_scripts": [
     {
       "matches": [
+        "*://vietnamnet.vn/*"
+      ],
+      "css": ["css/vietnamnet.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
         "*://*.xhofficial.com/*"
       ],
       "css": ["css/xhamster.css"],
