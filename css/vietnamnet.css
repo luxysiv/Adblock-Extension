@@ -1,4 +1,4 @@
-[id^="adzone"] 
+[id*="adzone"] 
 {
   display: none !important;
 }
