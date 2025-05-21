@@ -11,7 +11,8 @@
         return (
             lower.includes('popup') ||
             lower.includes('popunder') ||
-            lower.includes('t.co')
+            lower.includes('38 * 60 * 1000') ||
+            lower.includes('window.open')
         );
     }
 
