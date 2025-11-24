@@ -11,7 +11,7 @@
     "storage"
   ],
   "icons": {
-    "16": "icon.png",    
+    "16": "icon.png",
     "32": "icon.png",
     "48": "icon.png",
     "128": "icon.png"
@@ -22,17 +22,13 @@
   },
   "content_scripts": [
     {
-      "matches": [
-        "*://vietnamnet.vn/*"
-      ],
-      "css": ["css/vietnamnet.css"],
+      "matches": ["*://vietnamnet.vn/*"],
+      "js": ["scripts/vietnamnet.js"],
       "run_at": "document_start"
     },
     {
-      "matches": [
-        "*://*.xhofficial.com/*"
-      ],
-      "css": ["css/xhamster.css"],
+      "matches": ["*://*.xhofficial.com/*"],
+      "js": ["scripts/xhamster.js"],
       "run_at": "document_start"
     },
     {
@@ -40,14 +36,12 @@
         "*://www.douyin.com/*",
         "*://live.douyin.com/*"
       ],
-      "css": ["css/douyin.css"],
+      "js": ["scripts/douyin.js"],
       "run_at": "document_start"
     },
     {
-      "matches": [
-        "*://fptshop.com.vn/*"
-      ],
-      "css": ["css/fptshop.css"],
+      "matches": ["*://fptshop.com.vn/*"],
+      "js": ["scripts/fptshop.js"],
       "run_at": "document_start"
     },
     {
@@ -55,21 +49,17 @@
         "*://soha.vn/*",
         "*://m.soha.vn/*"
       ],
-      "css": ["css/soha.css"],
+      "js": ["scripts/soha.js"],
       "run_at": "document_start"
     },
     {
-      "matches": [
-        "*://www.apkmirror.com/*"
-      ],
-      "css": ["css/apkmirror.css"],
+      "matches": ["*://www.apkmirror.com/*"],
+      "js": ["scripts/apkmirror.js"],
       "run_at": "document_start"
     },
     {
-      "matches": [
-        "*://*.uptodown.com/*"
-      ],
-      "css": ["css/uptodown.css"],
+      "matches": ["*://*.uptodown.com/*"],
+      "js": ["scripts/uptodown.js"],
       "run_at": "document_start"
     },
     {
@@ -77,50 +67,37 @@
         "*://apkpure.net/*",
         "*://apkpure.com/*"
       ],
-      "css": ["css/apkpure.css"],
+      "js": ["scripts/apkpure.js"],
       "run_at": "document_start"
     },
     {
-      "matches": [
-        "*://*.youtube.com/*"
-      ],
-      "css": ["css/youtube.css"],
+      "matches": ["*://*.youtube.com/*"],
       "js": ["scripts/youtube.js"],
       "run_at": "document_start"
     },
     {
-      "matches": [
-        "*://www.google.com/search*"
-      ],
-      "css": ["css/google.css"],
+      "matches": ["*://www.google.com/search*"],
+      "js": ["scripts/google.js"],
       "run_at": "document_start"
     },
     {
-      "matches": [
-        "*://thanhnien.vn/*"
-      ],
-      "css": ["css/thanhnien.css"],
+      "matches": ["*://thanhnien.vn/*"],
+      "js": ["scripts/thanhnien.js"],
       "run_at": "document_start"
     },
     {
-      "matches": [
-        "*://nld.com.vn/*"
-      ],
-      "css": ["css/nld.css"],
+      "matches": ["*://nld.com.vn/*"],
+      "js": ["scripts/nld.js"],
       "run_at": "document_start"
     },
     {
-      "matches": [
-        "*://voz.vn/*"
-      ],
-      "css": ["css/voz.css"],
+      "matches": ["*://voz.vn/*"],
+      "js": ["scripts/voz.js"],
       "run_at": "document_start"
     },
     {
-      "matches": [
-        "*://tinhte.vn/*"
-      ],
-      "css": ["css/tinhte.css"],
+      "matches": ["*://tinhte.vn/*"],
+      "js": ["scripts/tinhte.js"],
       "run_at": "document_start"
     },
     {
@@ -128,35 +105,27 @@
         "*://genk.vn/*",
         "*://*.genk.vn/*"
       ],
-      "css": ["css/genk.css"],
+      "js": ["scripts/genk.js"],
       "run_at": "document_start"
     },
     {
-      "matches": [
-        "*://www.xvideos.com/*"
-      ],
-      "css": ["css/xvideos.css"],
+      "matches": ["*://www.xvideos.com/*"],
+      "js": ["scripts/xvideos.js"],
       "run_at": "document_start"
     },
     {
-      "matches": [
-        "*://www.youjizz.com/*"
-      ],
-      "css": ["css/youjizz.css"],
+      "matches": ["*://www.youjizz.com/*"],
+      "js": ["scripts/youjizz.js"],
       "run_at": "document_start"
     },
     {
-      "matches": [
-        "*://*.pornhub.com/*"
-      ],
-      "css": ["css/pornhub.css"],
+      "matches": ["*://*.pornhub.com/*"],
+      "js": ["scripts/pornhub.js"],
       "run_at": "document_start"
     },
     {
-      "matches": [
-        "*://www.24h.com.vn/*"
-      ],
-      "css": ["css/24h.css"],
+      "matches": ["*://www.24h.com.vn/*"],
+      "js": ["scripts/24h.js"],
       "run_at": "document_start"
     },
     {
@@ -169,22 +138,22 @@
     },
     {
       "matches": ["*://www.bbc.com/*"],
-      "css": ["css/bbc.css"],
+      "js": ["scripts/bbc.js"],
       "run_at": "document_start"
     },
     {
       "matches": ["*://dantri.com.vn/*"],
-      "css": ["css/dantri.css"],
+      "js": ["scripts/dantri.js"],
       "run_at": "document_start"
     },
     {
       "matches": ["*://bongdaplus.vn/*"],
-      "css": ["css/bongdaplus.css"],
+      "js": ["scripts/bongdaplus.js"],
       "run_at": "document_start"
     },
     {
       "matches": ["*://tuoitre.vn/*"],
-      "css": ["css/tuoitre.css"],
+      "js": ["scripts/tuoitre.js"],
       "run_at": "document_start"
     },
     {
@@ -198,9 +167,7 @@
       "run_at": "document_start"
     }
   ],
-  "host_permissions": [
-    "*://*/*"
-  ],
+  "host_permissions": ["*://*/*"],
   "declarative_net_request": {
     "rule_resources": [
       {
@@ -227,7 +194,7 @@
       "48": "icon.png",
       "128": "icon.png"
     },
-  "default_popup": "popup.html"
+    "default_popup": "popup.html"
   },
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"
