@@ -1,7 +1,0 @@
-#tads, #tadsb, #rhs,
-.ads-ad, .commercial-unit-desktop-top,
-[data-text-ad], [aria-label="Ads"]
-{
-  display: none !important;
-  visibility: hidden !important;
-}

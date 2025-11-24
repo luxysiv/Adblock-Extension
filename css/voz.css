@@ -1,7 +1,0 @@
-.adsbypubpower,
-.p-body-sidebar > .block > .block-container:has([data-widget_id]),
-.p-body-sidebar > .block > .block-container:has(.adsbypubpower),
-div.message--post,
-div[style]:has(.adsbypubpower) {
-  display: none !important;
-}

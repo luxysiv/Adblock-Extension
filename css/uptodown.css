@@ -1,8 +1,0 @@
-/* uptodown.com */
-#uptodown-turbo-promo > svg,
-#uptodown-turbo-promo,
-div.li > .turbo-link,
-header > .turbo-link,
-div.li:nth-of-type(8) {
-  display: none !important;
-}
