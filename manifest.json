@@ -164,7 +164,7 @@
         "*://vnexpress.net/*",
         "*://*.vnexpress.net/*"
       ],
-      "css": ["css/vnexpress.css"],
+      "js": ["scripts/vnexpress.js"],
       "run_at": "document_start"
     },
     {
