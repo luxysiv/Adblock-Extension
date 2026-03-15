@@ -1,10 +1,22 @@
 // CSS rules to hide ads and increase font size
 const css = `    
-    /* Adjust font size to 105% for all text elements */
-    body, body * {
-        font-size: 105% !important;
-        line-height: 1.6 !important; /* Optional: improve readability with increased line height */
-    }
+.single-content{
+  font-size:115% !important;
+  line-height:1.7 !important;
+  font-weight:500 !important;
+}
+
+@media (min-width:1024px){
+  .single-content{
+    font-size:130% !important;
+  }
+}
+
+@media (min-width:1920px){
+  .single-content{
+    font-size:145% !important;
+  }
+}
 `;
 
 // Create a <style> element and apply the CSS rules
