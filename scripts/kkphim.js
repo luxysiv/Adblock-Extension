@@ -1,0 +1,222 @@
+(function () {
+
+console.log("KKPHIM universal hook loaded");
+
+const nativeFetch = window.fetch.bind(window);
+
+async function processPlaylist(url) {
+
+    const res = await nativeFetch(url);
+    let text = await res.text();
+
+    // convert relative -> absolute
+    text = text.replace(/^[^#].*$/gm, (line) => {
+
+        try {
+            return new URL(line.trim(), url).href;
+        } catch {
+            return line;
+        }
+
+    });
+
+    // convert URI=""
+    text = text.replace(/URI="([^"]+)"/g, (_, u) => {
+
+        try {
+            return `URI="${new URL(u, url).href}"`;
+        } catch {
+            return `URI="${u}"`;
+        }
+
+    });
+
+    // remove convertv7
+    text = text.replace(/\/convertv7\//g, "/");
+
+    // remove ads segments
+    text = text.replace(/https:\/\/.*\/v7\/.*\.ts/g, "");
+
+    // nếu là master playlist
+    if (text.includes("#EXT-X-STREAM-INF")) {
+
+        const lines = text.trim().split("\n");
+
+        const sub = lines[lines.length - 1];
+
+        try {
+
+            const subUrl = new URL(sub, url).href;
+
+            console.log("Sub playlist:", subUrl);
+
+            return processPlaylist(subUrl);
+
+        } catch {}
+
+    }
+
+    const blob = new Blob([text], {
+        type: "application/vnd.apple.mpegurl"
+    });
+
+    return URL.createObjectURL(blob);
+
+}
+
+
+// =======================
+// HLS HOOK
+// =======================
+
+function installHlsHook() {
+
+    if (!window.Hls || window.__kkphimHooked) return;
+
+    window.__kkphimHooked = true;
+
+    const original = Hls.prototype.loadSource;
+
+    Hls.prototype.loadSource = async function (url) {
+
+        try {
+
+            if (!url || url.startsWith("blob:")) {
+                return original.call(this, url);
+            }
+
+            console.log("Original playlist:", url);
+
+            const newUrl = await processPlaylist(url);
+
+            console.log("Patched playlist:", newUrl);
+
+            return original.call(this, newUrl);
+
+        } catch (e) {
+
+            console.error("Playlist patch failed:", e);
+
+            return original.call(this, url);
+
+        }
+
+    };
+
+    console.log("HLS hook installed");
+
+}
+
+
+// =======================
+// FETCH HOOK
+// =======================
+
+const originalFetch = window.fetch;
+
+window.fetch = async function (...args) {
+
+    const url = args[0];
+
+    if (typeof url === "string" && url.includes(".m3u8")) {
+
+        try {
+
+            console.log("Fetch playlist:", url);
+
+            const newUrl = await processPlaylist(url);
+
+            return originalFetch.call(this, newUrl);
+
+        } catch {}
+
+    }
+
+    return originalFetch.apply(this, args);
+
+};
+
+
+// =======================
+// XHR HOOK
+// =======================
+
+const open = XMLHttpRequest.prototype.open;
+
+XMLHttpRequest.prototype.open = function (method, url, ...rest) {
+
+    if (typeof url === "string" && url.includes(".m3u8")) {
+
+        console.log("XHR playlist:", url);
+
+    }
+
+    return open.call(this, method, url, ...rest);
+
+};
+
+
+// =======================
+// WAIT FOR HLS
+// =======================
+
+function waitForHls() {
+
+    if (window.Hls) {
+
+        installHlsHook();
+
+    } else {
+
+        requestAnimationFrame(waitForHls);
+
+    }
+
+}
+
+waitForHls();
+
+
+// =======================
+// WATCH URL CHANGE
+// =======================
+
+let lastUrl = location.href;
+
+setInterval(() => {
+
+    if (location.href !== lastUrl) {
+
+        console.log("URL changed:", location.href);
+
+        lastUrl = location.href;
+
+        window.__kkphimHooked = false;
+
+        installHlsHook();
+
+    }
+
+}, 500);
+
+
+// =======================
+// DOM OBSERVER
+// =======================
+
+const observer = new MutationObserver(() => {
+
+    if (!window.__kkphimHooked && window.Hls) {
+
+        installHlsHook();
+
+    }
+
+});
+
+observer.observe(document.documentElement, {
+    childList: true,
+    subtree: true
+});
+
+})();
