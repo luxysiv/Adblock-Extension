@@ -22,13 +22,21 @@
   },
   "content_scripts": [
     {
-      "matches": ["*://vietnamnet.vn/*"],
-      "js": ["scripts/vietnamnet.js"],
+      "matches": [
+        "*://vietnamnet.vn/*"
+      ],
+      "js": [
+        "scripts/vietnamnet.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://*.xhofficial.com/*"],
-      "js": ["scripts/xhamster.js"],
+      "matches": [
+        "*://*.xhofficial.com/*"
+      ],
+      "js": [
+        "scripts/xhamster.js"
+      ],
       "run_at": "document_start"
     },
     {
@@ -36,12 +44,18 @@
         "*://www.douyin.com/*",
         "*://live.douyin.com/*"
       ],
-      "js": ["scripts/douyin.js"],
+      "js": [
+        "scripts/douyin.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://fptshop.com.vn/*"],
-      "js": ["scripts/fptshop.js"],
+      "matches": [
+        "*://fptshop.com.vn/*"
+      ],
+      "js": [
+        "scripts/fptshop.js"
+      ],
       "run_at": "document_start"
     },
     {
@@ -49,17 +63,27 @@
         "*://soha.vn/*",
         "*://m.soha.vn/*"
       ],
-      "js": ["scripts/soha.js"],
+      "js": [
+        "scripts/soha.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://www.apkmirror.com/*"],
-      "js": ["scripts/apkmirror.js"],
+      "matches": [
+        "*://www.apkmirror.com/*"
+      ],
+      "js": [
+        "scripts/apkmirror.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://*.uptodown.com/*"],
-      "js": ["scripts/uptodown.js"],
+      "matches": [
+        "*://*.uptodown.com/*"
+      ],
+      "js": [
+        "scripts/uptodown.js"
+      ],
       "run_at": "document_start"
     },
     {
@@ -67,37 +91,63 @@
         "*://apkpure.net/*",
         "*://apkpure.com/*"
       ],
-      "js": ["scripts/apkpure.js"],
+      "js": [
+        "scripts/apkpure.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://*.youtube.com/*"],
-      "js": ["scripts/youtube.js"],
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "js": [
+        "scripts/youtube.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://www.google.com/search*"],
-      "js": ["scripts/google.js"],
+      "matches": [
+        "*://www.google.com/search*"
+      ],
+      "js": [
+        "scripts/google.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://thanhnien.vn/*"],
-      "js": ["scripts/thanhnien.js"],
+      "matches": [
+        "*://thanhnien.vn/*"
+      ],
+      "js": [
+        "scripts/thanhnien.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://nld.com.vn/*"],
-      "js": ["scripts/nld.js"],
+      "matches": [
+        "*://nld.com.vn/*"
+      ],
+      "js": [
+        "scripts/nld.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://voz.vn/*"],
-      "js": ["scripts/voz.js"],
+      "matches": [
+        "*://voz.vn/*"
+      ],
+      "js": [
+        "scripts/voz.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://tinhte.vn/*"],
-      "js": ["scripts/tinhte.js"],
+      "matches": [
+        "*://tinhte.vn/*"
+      ],
+      "js": [
+        "scripts/tinhte.js"
+      ],
       "run_at": "document_start"
     },
     {
@@ -105,27 +155,45 @@
         "*://genk.vn/*",
         "*://*.genk.vn/*"
       ],
-      "js": ["scripts/genk.js"],
+      "js": [
+        "scripts/genk.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://www.xvideos.com/*"],
-      "js": ["scripts/xvideos.js"],
+      "matches": [
+        "*://www.xvideos.com/*"
+      ],
+      "js": [
+        "scripts/xvideos.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://www.youjizz.com/*"],
-      "js": ["scripts/youjizz.js"],
+      "matches": [
+        "*://www.youjizz.com/*"
+      ],
+      "js": [
+        "scripts/youjizz.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://*.pornhub.com/*"],
-      "js": ["scripts/pornhub.js"],
+      "matches": [
+        "*://*.pornhub.com/*"
+      ],
+      "js": [
+        "scripts/pornhub.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://www.24h.com.vn/*"],
-      "js": ["scripts/24h.js"],
+      "matches": [
+        "*://www.24h.com.vn/*"
+      ],
+      "js": [
+        "scripts/24h.js"
+      ],
       "run_at": "document_start"
     },
     {
@@ -133,42 +201,110 @@
         "*://vnexpress.net/*",
         "*://*.vnexpress.net/*"
       ],
-      "js": ["scripts/vnexpress.js"],
+      "js": [
+        "scripts/vnexpress.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://www.bbc.com/*"],
-      "js": ["scripts/bbc.js"],
+      "matches": [
+        "*://www.bbc.com/*"
+      ],
+      "js": [
+        "scripts/bbc.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://dantri.com.vn/*"],
-      "js": ["scripts/dantri.js"],
+      "matches": [
+        "*://dantri.com.vn/*"
+      ],
+      "js": [
+        "scripts/dantri.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://bongdaplus.vn/*"],
-      "js": ["scripts/bongdaplus.js"],
+      "matches": [
+        "*://bongdaplus.vn/*"
+      ],
+      "js": [
+        "scripts/bongdaplus.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://tuoitre.vn/*"],
-      "js": ["scripts/tuoitre.js"],
+      "matches": [
+        "*://tuoitre.vn/*"
+      ],
+      "js": [
+        "scripts/tuoitre.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["<all_urls>"],
-      "js": ["content.js"],
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_start",
       "all_frames": true
     },
     {
-      "matches": ["<all_urls>"],
-      "js": ["scripts/popup.js"],
+      "matches": [
+        "*://*.phimmoichill.vn/*",
+        "*://*.phimmoichill.com/*",
+        "*://*.phimmoichill.net/*",
+        "*://*.phimmoichill.org/*",
+        "*://*.phimmoichill.cc/*",
+        "*://*.phimmoichill.pro/*",
+        "*://*.phimmoichill.video/*",
+        "*://*.phimmoi.vn/*",
+        "*://*.phimmoi.com/*",
+        "*://*.phimmoi.net/*",
+        "*://*.phimmoi.org/*",
+        "*://*.phimmoi.cc/*",
+        "*://*.phimmoi.xyz/*",
+        "*://*.ohaytv.tv/*",
+        "*://*.ohaytv.com/*",
+        "*://*.ohaytv.net/*",
+        "*://*.ohaytv.vn/*",
+        "*://*.ohaytv.org/*",
+        "*://*.ohaytv.cc/*",
+        "*://*.motchill.net/*",
+        "*://*.motchill.tv/*",
+        "*://*.motchill.org/*",
+        "*://*.motchill.com/*",
+        "*://*.motchill.cc/*",
+        "*://*.motchill.me/*",
+        "*://*.motchill.xyz/*",
+        "*://*.motchill.moi/*",
+        "*://*.motchiill.net/*",
+        "*://*.motchiill.tv/*",
+        "*://*.motchiill.org/*",
+        "*://*.motchiill.com/*",
+        "*://*.motchiill.cc/*",
+        "*://*.motchiill.me/*",
+        "*://*.motchiill.xyz/*",
+        "*://*.vietsubtv.net/*",
+        "*://*.vietsubtv.com/*",
+        "*://*.vietsubtv.tv/*",
+        "*://*.vietsubtv.org/*",
+        "*://*.vietsubtv.cc/*",
+        "*://*.vietsubtv.vn/*",
+        "*://*.vietsubtv.fun/*"
+      ],
+      "js": [
+        "scripts/popup.js"
+      ],
       "run_at": "document_start"
     }
   ],
-  "host_permissions": ["*://*/*"],
+  "host_permissions": [
+    "*://*/*"
+  ],
   "declarative_net_request": {
     "rule_resources": [
       {
@@ -185,7 +321,9 @@
         "mapping.json",
         "rule_resources/redirects/*"
       ],
-      "matches": ["<all_urls>"]
+      "matches": [
+        "<all_urls>"
+      ]
     }
   ],
   "action": {

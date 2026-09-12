@@ -5,6 +5,7 @@ function warn(...args) { console.warn('[WARN]', ...args); }
 function logError(...args) { console.error('[ERROR]', ...args); }
 
 const defaultResourceTypes = [
+  "main_frame", "sub_frame",
   "script", "image", "stylesheet", "font",
   "media", "websocket", "xmlhttprequest"
 ];
