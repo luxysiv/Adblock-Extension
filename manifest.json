@@ -32,7 +32,7 @@
     },
     {
       "matches": [
-        "*://*.xhofficial.com/*"
+        "*://*.xhamster.com/*"
       ],
       "js": [
         "scripts/xhamster.js"
