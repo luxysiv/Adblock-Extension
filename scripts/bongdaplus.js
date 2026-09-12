@@ -1,29 +1,50 @@
-// Static CSS rules
+// Bao gồm tất cả các vị trí quảng cáo SAS (SmartAdServer) trên bongdaplus:
+// mọi slot đều có thuộc tính banner-adpos, VD: ADMTOP, ADFIX, ADTOP, ADBNN,
+// ADHOT, ADCEN1/2/3/4, ADNAT1/2, ADINPHOME, AMINP, ADRGT2..6, ADBOT, ADFT
 const staticCss = `
-    .clz, .relates, .tip-lst,
-    .mix-tags, .mix-story, .mix-stars,
-    .mix-specs, .email-box, .mix-predict,
-    .tx-cen.emobar, #ADMTOP,
-    #aplbshare.prescript,
-    div.clz:nth-of-type(1),
-    div.clx:nth-of-type(14),
-    div.clx:nth-of-type(16),
-    div.row:nth-of-type(15),
-    div.row:nth-of-type(17),
-    main:nth-child(3) > 
-    section:last-child > 
-    div.cont-wrap > 
-    div.row:first-child > 
-    div.col.pad-300:first-child > 
-    div.mix-cats:nth-child(6) > 
-    div.row:nth-child(12) > 
-    div.col.m12.w6:last-child > 
-    div.capt-cover.ex-nav:first-child {
+    [banner-adpos],
+    .banner,
+    .admob,
+    .adweb,
+    .adinpg,
+    center:has([banner-adpos]),
+    li:has([banner-adpos]),
+    #liveHome,
+    [class*="live-box"],
+    [class*="emobar"]
+    {
+        display: none !important;
+    }
+
+    [banner-adpos] + .clz,
+    [banner-adpos] + .clx,
+    [banner-adpos] ~ .clz,
+    [banner-adpos] ~ .clx {
+        display: none !important;
+    }
+
+    .clz,
+    .clx,
+    .relates,
+    .tip-lst,
+    .mix-tags,
+    .mix-story,
+    .mix-stars,
+    .mix-specs,
+    .mix-predict,
+    .mix-cats,
+    .email-box
+    {
+        display: none !important;
+    }
+
+    .tx-cen.emobar,
+    #aplbshare.prescript {
         display: none !important;
     }
 `;
 
-// Keywords to block
+// Nội dung / bài viết tài trợ theo chủ đề (giữ nguyên các bộ lọc trước đó)
 const keywords = [
     "phui.bongdaplus.vn", "mansion-sports",
     "chuyen-de/phong-trao", "/tip-tu-chuyen-gia",
@@ -34,7 +55,6 @@ const keywords = [
     "/bet-of-the-day-tags", "/nhan-dinh-bong-da"
 ];
 
-// Dynamic CSS using :has()
 const dynamicSelectors = keywords.flatMap(keyword => [
     `li:has(a[href*="${keyword}"])`,
     `[class*="${keyword}"]`,
@@ -44,7 +64,6 @@ const dynamicSelectors = keywords.flatMap(keyword => [
 
 const dynamicCss = dynamicSelectors.join(', ') + ' { display: none !important; }';
 
-// Inject all CSS into the page
 const style = document.createElement('style');
 style.textContent = staticCss + '\n' + dynamicCss;
 document.documentElement.appendChild(style);
