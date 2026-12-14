@@ -1,0 +1,12 @@
+{
+  "source": "ghostery/ghostery-extension",
+  "combined_from": [
+    "dnr-ads.json",
+    "dnr-annoyances.json",
+    "dnr-fixes.json",
+    "dnr-lang-vi.json",
+    "dnr-redirect-protection.json",
+    "dnr-tracking.json"
+  ],
+  "total_rules": 42193
+}
