@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Force rebuild/release even if Ghostery version was already processed"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -65,6 +71,8 @@ jobs:
 
       - name: Check if already processed
         id: check
+        env:
+          FORCE: ${{ inputs.force }}
         run: |
           set -euo pipefail
           last=""
@@ -72,12 +80,12 @@ jobs:
             last=$(tr -d '\r\n' < rule_resources/ghostery-version.txt)
           fi
           echo "last=$last" >> "$GITHUB_OUTPUT"
-          if [ "$last" = "${{ steps.ghostery.outputs.tag }}" ]; then
+          if [ "$last" = "${{ steps.ghostery.outputs.tag }}" ] && [ "${FORCE:-false}" != "true" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "Ghostery $last already processed, skipping."
+            echo "Ghostery $last already processed, skipping. (set force=true to rebuild)"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
-            echo "New Ghostery release: $last -> ${{ steps.ghostery.outputs.tag }}"
+            echo "Proceeding. last=$last tag=${{ steps.ghostery.outputs.tag }} force=${FORCE:-false}"
           fi
 
       - name: Fetch Combine-Json file list
@@ -165,7 +173,7 @@ jobs:
           git push
 
       - name: Build CRX package
-        if: steps.check.outputs.skip != 'true' && steps.changes.outputs.changed == 'true'
+        if: steps.check.outputs.skip != 'true' && (steps.changes.outputs.changed == 'true' || inputs.force == true)
         env:
           EXTENSION_PRIVATE_KEY: ${{ secrets.EXTENSION_PRIVATE_KEY }}
         run: |
@@ -178,14 +186,13 @@ jobs:
           mkdir -p dist
           rm -f dist/*.crx
           FILENAME="Adblock-Extension-${{ steps.ghostery.outputs.tag }}.crx"
-          # Pack from repo root (same as before)
           crx pack ./ -o "dist/$FILENAME" -p my-extension.pem
           rm -f my-extension.pem
           echo "FILENAME=$FILENAME" >> "$GITHUB_ENV"
           ls -lh dist/
 
       - name: Publish single GitHub release (.crx only)
-        if: steps.check.outputs.skip != 'true' && steps.changes.outputs.changed == 'true'
+        if: steps.check.outputs.skip != 'true' && (steps.changes.outputs.changed == 'true' || inputs.force == true)
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.ghostery.outputs.tag }}
