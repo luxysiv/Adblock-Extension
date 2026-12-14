@@ -88,28 +88,6 @@ jobs:
             echo "Proceeding. last=$last tag=${{ steps.ghostery.outputs.tag }} force=${FORCE:-false}"
           fi
 
-      - name: Fetch Combine-Json file list
-        if: steps.check.outputs.skip != 'true'
-        id: names
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/luxysiv/Combine-Json/contents/" \
-            | python3 -c "
-          import sys, json
-          items = json.load(sys.stdin)
-          names = []
-          for it in items:
-              if it.get('type') == 'file' and it.get('name','').endswith('.json'):
-                  names.append(it['name'])
-          names.sort()
-          open('combine_names.txt','w', encoding='utf-8').write('\n'.join(names) + '\n')
-          print('Combine-Json names:')
-          for n in names: print(' -', n)
-          "
-
       - name: Download and extract Ghostery chromium build
         if: steps.check.outputs.skip != 'true'
         run: |
@@ -141,10 +119,9 @@ jobs:
           set -euo pipefail
           python3 scripts/update_from_ghostery.py \
             "$RR" \
-            combine_names.txt \
+            scripts/dnr-source-files.txt \
             .
           echo "${{ steps.ghostery.outputs.tag }}" > rule_resources/ghostery-version.txt
-          rm -f combine_names.txt
           echo "Updated ghostery-version.txt:"
           cat rule_resources/ghostery-version.txt
 
@@ -206,7 +183,7 @@ jobs:
           NOTES="Automated sync from Ghostery ${TAG}.
 
           - Source: https://github.com/ghostery/ghostery-extension/releases/tag/${TAG}
-          - Rule names source: https://github.com/luxysiv/Combine-Json
+          - DNR source list: scripts/dnr-source-files.txt
           - Output: rule_resources/rules.json + rule_resources/redirects/ (synced from Ghostery)
           - Asset: ${FILENAME}"
 

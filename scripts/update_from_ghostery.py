@@ -5,7 +5,7 @@ import shutil
 import sys
 from pathlib import Path
 
-# Merge logic adapted from luxysiv/Combine-Json/main.py
+# Merge logic (dedupe + stable IDs)
 
 def merge_rules(input_files, output_file):
     combined_rules = []
@@ -29,7 +29,7 @@ def merge_rules(input_files, output_file):
 
         added = 0
         for rule in rules:
-            # Fix YouTube rule (same as Combine-Json)
+            # Fix YouTube rule (keep compatibility)
             if (
                 isinstance(rule, dict)
                 and "condition" in rule
