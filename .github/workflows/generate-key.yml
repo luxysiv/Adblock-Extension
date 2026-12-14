@@ -1,0 +1,19 @@
+name: Generate extension signing key
+on:
+  workflow_dispatch:
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate RSA private key
+        run: |
+          set -euo pipefail
+          openssl genrsa 2048 > extension.pem
+          echo "Key generated."
+      - name: Upload key artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: extension-signing-key
+          path: extension.pem
+          retention-days: 1
