@@ -24,3 +24,8 @@ python3 scripts/update_from_ghostery.py <ghostery_rule_resources_dir> <names_fil
 ```
 
 `names_file` is a newline-delimited list of JSON filenames (e.g. from Combine-Json).
+
+## Release signing key
+
+- Workflow uses secret `EXTENSION_PRIVATE_KEY` if available.
+- If the secret is missing, workflow generates a temporary key for that run (CRX still builds, but extension ID may change between releases). Add the secret to keep a stable extension ID.

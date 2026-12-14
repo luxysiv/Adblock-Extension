@@ -178,13 +178,16 @@ jobs:
           EXTENSION_PRIVATE_KEY: ${{ secrets.EXTENSION_PRIVATE_KEY }}
         run: |
           set -euo pipefail
-          if [ -z "${EXTENSION_PRIVATE_KEY:-}" ]; then
-            echo "Missing secret EXTENSION_PRIVATE_KEY" >&2
-            exit 1
-          fi
-          printf '%s' "$EXTENSION_PRIVATE_KEY" > my-extension.pem
           mkdir -p dist
           rm -f dist/*.crx
+          if [ -n "${EXTENSION_PRIVATE_KEY:-}" ]; then
+            printf '%s' "$EXTENSION_PRIVATE_KEY" > my-extension.pem
+            echo "Using EXTENSION_PRIVATE_KEY secret."
+          else
+            echo "EXTENSION_PRIVATE_KEY secret not set; generating a temporary signing key."
+            echo "Note: extension ID will change when key changes. Set EXTENSION_PRIVATE_KEY secret to keep a stable ID."
+            openssl genrsa 2048 > my-extension.pem 2>/dev/null
+          fi
           FILENAME="Adblock-Extension-${{ steps.ghostery.outputs.tag }}.crx"
           crx pack ./ -o "dist/$FILENAME" -p my-extension.pem
           rm -f my-extension.pem
