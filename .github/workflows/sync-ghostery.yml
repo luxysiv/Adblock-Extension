@@ -26,6 +26,14 @@ jobs:
         with:
           python-version: "3.x"
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install CRX packer
+        run: npm install -g crx
+
       - name: Resolve latest Ghostery release
         id: ghostery
         env:
@@ -156,25 +164,32 @@ jobs:
           git commit -m "Sync rules from Ghostery ${{ steps.ghostery.outputs.tag }}"
           git push
 
-      - name: Build release package
+      - name: Build CRX package
         if: steps.check.outputs.skip != 'true' && steps.changes.outputs.changed == 'true'
+        env:
+          EXTENSION_PRIVATE_KEY: ${{ secrets.EXTENSION_PRIVATE_KEY }}
         run: |
           set -euo pipefail
+          if [ -z "${EXTENSION_PRIVATE_KEY:-}" ]; then
+            echo "Missing secret EXTENSION_PRIVATE_KEY" >&2
+            exit 1
+          fi
+          printf '%s' "$EXTENSION_PRIVATE_KEY" > my-extension.pem
           mkdir -p dist
-          rm -f dist/Adblock-Extension.zip
-          zip -qr dist/Adblock-Extension.zip . \
-            -x "*.git*" \
-            -x "dist/*" \
-            -x ".github/*" \
-            -x "scripts/update_from_ghostery.py" \
-            -x "*.DS_Store"
+          rm -f dist/*.crx
+          FILENAME="Adblock-Extension-${{ steps.ghostery.outputs.tag }}.crx"
+          # Pack from repo root (same as before)
+          crx pack ./ -o "dist/$FILENAME" -p my-extension.pem
+          rm -f my-extension.pem
+          echo "FILENAME=$FILENAME" >> "$GITHUB_ENV"
           ls -lh dist/
 
-      - name: Publish single GitHub release
+      - name: Publish single GitHub release (.crx only)
         if: steps.check.outputs.skip != 'true' && steps.changes.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.ghostery.outputs.tag }}
+          FILENAME: ${{ env.FILENAME }}
         run: |
           set -euo pipefail
           TITLE="Adblock Extension (Ghostery ${TAG})"
@@ -182,7 +197,8 @@ jobs:
 
           - Source: https://github.com/ghostery/ghostery-extension/releases/tag/${TAG}
           - Rule names source: https://github.com/luxysiv/Combine-Json
-          - Output: rule_resources/rules.json + rule_resources/redirects/ (synced from Ghostery)"
+          - Output: rule_resources/rules.json + rule_resources/redirects/ (synced from Ghostery)
+          - Asset: ${FILENAME}"
 
           # Keep only one release: delete all existing releases/tags, then create the new one
           gh release list --limit 200 --json tagName --jq '.[].tagName' | while read -r t; do
@@ -192,7 +208,7 @@ jobs:
             fi
           done
 
-          # Prune any leftover tags except none (we want only the new one)
+          # Prune any leftover tags
           git fetch --tags --force || true
           for t in $(git tag -l); do
             if [ "$t" != "$TAG" ]; then
@@ -202,7 +218,7 @@ jobs:
             fi
           done
 
-          gh release create "$TAG" dist/Adblock-Extension.zip \
+          gh release create "$TAG" "dist/${FILENAME}" \
             --title "$TITLE" \
             --notes "$NOTES" \
             --latest

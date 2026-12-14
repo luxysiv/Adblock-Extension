@@ -15,7 +15,7 @@ GitHub Actions workflow: `.github/workflows/sync-ghostery.yml`
 - Runs daily (and can be triggered manually).
 - Checks the latest Ghostery release; skips if that version was already processed.
 - Downloads `ghostery-chromium-*.zip`, extracts it, merges matching DNR rule files into `rule_resources/rules.json`, and replaces `rule_resources/redirects/`.
-- Commits changes and publishes a single GitHub release (old releases/tags are removed so only the latest remains).
+- Commits changes and publishes a **single GitHub release** containing the packed `.crx` (old releases/tags are removed so only the latest remains).
 
 ## Manual update
 
