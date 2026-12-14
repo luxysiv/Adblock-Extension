@@ -1,0 +1,212 @@
+name: Sync rules from Ghostery
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-ghostery
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Resolve latest Ghostery release
+        id: ghostery
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/ghostery/ghostery-extension/releases/latest"
+          release_json=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$api")
+          tag=$(printf '%s' "$release_json" | python3 -c "import sys,json; print(json.load(sys.stdin)['tag_name'])")
+          asset_url=$(printf '%s' "$release_json" | python3 -c "
+          import sys,json
+          rel=json.load(sys.stdin)
+          url=''
+          for a in rel.get('assets',[]):
+              name=a.get('name','')
+              if name.startswith('ghostery-chromium-') and name.endswith('.zip'):
+                  url=a['browser_download_url']
+                  break
+          print(url)
+          ")
+          if [ -z "$tag" ] || [ -z "$asset_url" ]; then
+            echo "Could not resolve Ghostery chromium asset" >&2
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "asset_url=$asset_url" >> "$GITHUB_OUTPUT"
+          echo "Latest Ghostery tag: $tag"
+          echo "Asset: $asset_url"
+
+      - name: Check if already processed
+        id: check
+        run: |
+          set -euo pipefail
+          last=""
+          if [ -f rule_resources/ghostery-version.txt ]; then
+            last=$(tr -d '\r\n' < rule_resources/ghostery-version.txt)
+          fi
+          echo "last=$last" >> "$GITHUB_OUTPUT"
+          if [ "$last" = "${{ steps.ghostery.outputs.tag }}" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Ghostery $last already processed, skipping."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "New Ghostery release: $last -> ${{ steps.ghostery.outputs.tag }}"
+          fi
+
+      - name: Fetch Combine-Json file list
+        if: steps.check.outputs.skip != 'true'
+        id: names
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/luxysiv/Combine-Json/contents/" \
+            | python3 -c "
+          import sys, json
+          items = json.load(sys.stdin)
+          names = []
+          for it in items:
+              if it.get('type') == 'file' and it.get('name','').endswith('.json'):
+                  names.append(it['name'])
+          names.sort()
+          open('combine_names.txt','w', encoding='utf-8').write('\n'.join(names) + '\n')
+          print('Combine-Json names:')
+          for n in names: print(' -', n)
+          "
+
+      - name: Download and extract Ghostery chromium build
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/ghostery
+          curl -fsSL -L "${{ steps.ghostery.outputs.asset_url }}" -o /tmp/ghostery/ghostery-chromium.zip
+          rm -rf /tmp/ghostery/extracted
+          unzip -q /tmp/ghostery/ghostery-chromium.zip -d /tmp/ghostery/extracted
+          RR=""
+          if [ -d /tmp/ghostery/extracted/rule_resources ]; then
+            RR="/tmp/ghostery/extracted/rule_resources"
+          else
+            RR=$(find /tmp/ghostery/extracted -type d -name rule_resources | head -n 1 || true)
+          fi
+          if [ -z "$RR" ]; then
+            echo "rule_resources not found in extracted zip" >&2
+            find /tmp/ghostery/extracted -maxdepth 3 -type d | head -60
+            exit 1
+          fi
+          echo "RR=$RR" >> "$GITHUB_ENV"
+          echo "Found rule_resources at: $RR"
+          ls -la "$RR" | head -40
+
+      - name: Merge rules and sync redirects
+        if: steps.check.outputs.skip != 'true'
+        env:
+          RR: ${{ env.RR }}
+        run: |
+          set -euo pipefail
+          python3 scripts/update_from_ghostery.py \
+            "$RR" \
+            combine_names.txt \
+            .
+          echo "${{ steps.ghostery.outputs.tag }}" > rule_resources/ghostery-version.txt
+          rm -f combine_names.txt
+          echo "Updated ghostery-version.txt:"
+          cat rule_resources/ghostery-version.txt
+
+      - name: Detect changes
+        if: steps.check.outputs.skip != 'true'
+        id: changes
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- rule_resources; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No file changes."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Changes detected:"
+            git --no-pager diff --stat -- rule_resources || true
+          fi
+
+      - name: Commit and push
+        if: steps.check.outputs.skip != 'true' && steps.changes.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rule_resources
+          git commit -m "Sync rules from Ghostery ${{ steps.ghostery.outputs.tag }}"
+          git push
+
+      - name: Build release package
+        if: steps.check.outputs.skip != 'true' && steps.changes.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          rm -f dist/Adblock-Extension.zip
+          zip -qr dist/Adblock-Extension.zip . \
+            -x "*.git*" \
+            -x "dist/*" \
+            -x ".github/*" \
+            -x "scripts/update_from_ghostery.py" \
+            -x "*.DS_Store"
+          ls -lh dist/
+
+      - name: Publish single GitHub release
+        if: steps.check.outputs.skip != 'true' && steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.ghostery.outputs.tag }}
+        run: |
+          set -euo pipefail
+          TITLE="Adblock Extension (Ghostery ${TAG})"
+          NOTES="Automated sync from Ghostery ${TAG}.
+
+          - Source: https://github.com/ghostery/ghostery-extension/releases/tag/${TAG}
+          - Rule names source: https://github.com/luxysiv/Combine-Json
+          - Output: rule_resources/rules.json + rule_resources/redirects/ (synced from Ghostery)"
+
+          # Keep only one release: delete all existing releases/tags, then create the new one
+          gh release list --limit 200 --json tagName --jq '.[].tagName' | while read -r t; do
+            if [ -n "$t" ]; then
+              echo "Deleting old release: $t"
+              gh release delete "$t" -y --cleanup-tag || true
+            fi
+          done
+
+          # Prune any leftover tags except none (we want only the new one)
+          git fetch --tags --force || true
+          for t in $(git tag -l); do
+            if [ "$t" != "$TAG" ]; then
+              echo "Deleting old tag: $t"
+              git push origin ":refs/tags/$t" || true
+              git tag -d "$t" || true
+            fi
+          done
+
+          gh release create "$TAG" dist/Adblock-Extension.zip \
+            --title "$TITLE" \
+            --notes "$NOTES" \
+            --latest
+
+      - name: Nothing to do
+        if: steps.check.outputs.skip == 'true'
+        run: echo "No new Ghostery release. Skipping."

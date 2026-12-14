@@ -1,1 +1,26 @@
-My Extension
+# Adblock-Extension
+
+MV3 adblock extension (Chromium) using declarativeNetRequest rules + content scripts.
+
+## Rules source
+
+- Rules are synced automatically from the latest [Ghostery Chromium release](https://github.com/ghostery/ghostery-extension/releases).
+- The rule file list to combine is taken from [luxysiv/Combine-Json](https://github.com/luxysiv/Combine-Json) (matching `dnr-*.json` names present in Ghostery's `rule_resources/`).
+- `rule_resources/redirects/` is synced from Ghostery's redirect resources.
+
+## Automation
+
+GitHub Actions workflow: `.github/workflows/sync-ghostery.yml`
+
+- Runs daily (and can be triggered manually).
+- Checks the latest Ghostery release; skips if that version was already processed.
+- Downloads `ghostery-chromium-*.zip`, extracts it, merges matching DNR rule files into `rule_resources/rules.json`, and replaces `rule_resources/redirects/`.
+- Commits changes and publishes a single GitHub release (old releases/tags are removed so only the latest remains).
+
+## Manual update
+
+```sh
+python3 scripts/update_from_ghostery.py <ghostery_rule_resources_dir> <names_file> <repo_root>
+```
+
+`names_file` is a newline-delimited list of JSON filenames (e.g. from Combine-Json).
