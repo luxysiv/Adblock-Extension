@@ -1,21 +1,18 @@
 // Cache key for mapping in chrome.storage.local
 const CACHE_KEY = "scriptMappingCache";
 
-// Load mapping from cache or fetch and cache it
+// Load mapping (prefer fresh mapping.json so updates apply immediately)
 async function loadMapping() {
-  return new Promise((resolve) => {
-    chrome.storage.local.get(CACHE_KEY, async (data) => {
-      if (data[CACHE_KEY]) {
-        resolve(data[CACHE_KEY]);
-      } else {
-        const response = await fetch(chrome.runtime.getURL("mapping.json"));
-        const mapping = await response.json();
-        chrome.storage.local.set({ [CACHE_KEY]: mapping }, () => {
-          resolve(mapping);
-        });
-      }
+  try {
+    const response = await fetch(chrome.runtime.getURL("mapping.json"), { cache: "no-store" });
+    const mapping = await response.json();
+    chrome.storage.local.set({ [CACHE_KEY]: mapping });
+    return mapping;
+  } catch (e) {
+    return new Promise((resolve) => {
+      chrome.storage.local.get(CACHE_KEY, (data) => resolve(data[CACHE_KEY] || {}));
     });
-  });
+  }
 }
 
 // Get current hostname

@@ -254,6 +254,18 @@
     },
     {
       "matches": [
+        "*://player.phimapi.com/*",
+        "*://*.phimapi.com/*"
+      ],
+      "js": [
+        "scripts/kkphim.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
         "*://*.ohaytv.tv/*",
         "*://*.ohaytv.com/*",
         "*://*.ohaytv.net/*",

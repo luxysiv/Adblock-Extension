@@ -1,5 +1,8 @@
 (function () {
 
+if (window.__kkphimUniversalHooked) return;
+window.__kkphimUniversalHooked = true;
+
 console.log("KKPHIM universal hook loaded");
 
 const nativeFetch = window.fetch.bind(window);
@@ -150,9 +153,13 @@ const originalFetch = window.fetch;
 
 window.fetch = async function (...args) {
 
-    const url = args[0];
+    const input = args[0];
+    const url =
+        typeof input === "string" ? input :
+        (input instanceof URL) ? input.href :
+        (input && typeof input.url === "string" ? input.url : "");
 
-    if (typeof url === "string" && url.includes(".m3u8")) {
+    if (url.includes(".m3u8")) {
 
         try {
 
@@ -160,9 +167,15 @@ window.fetch = async function (...args) {
 
             const newUrl = await processPlaylist(url);
 
-            return originalFetch.call(this, newUrl);
+            if (input instanceof Request) {
+                return originalFetch.call(this, new Request(newUrl, input), args[1]);
+            }
 
-        } catch {}
+            return originalFetch.call(this, newUrl, args[1]);
+
+        } catch (e) {
+            console.error("Fetch playlist patch failed:", e);
+        }
 
     }
 
@@ -179,10 +192,9 @@ const open = XMLHttpRequest.prototype.open;
 
 XMLHttpRequest.prototype.open = function (method, url, ...rest) {
 
-    if (typeof url === "string" && url.includes(".m3u8")) {
-
-        console.log("XHR playlist:", url);
-
+    const u = typeof url === "string" ? url : "";
+    if (u.includes(".m3u8")) {
+        console.log("XHR playlist:", u);
     }
 
     return open.call(this, method, url, ...rest);
