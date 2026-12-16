@@ -149,7 +149,7 @@ function installHlsHook() {
 // FETCH HOOK
 // =======================
 
-const originalFetch = window.fetch;
+const originalFetch = window.fetch.bind(window);
 
 window.fetch = async function (...args) {
 
