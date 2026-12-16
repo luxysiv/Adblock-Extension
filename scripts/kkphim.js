@@ -188,17 +188,56 @@ window.fetch = async function (...args) {
 // XHR HOOK
 // =======================
 
-const open = XMLHttpRequest.prototype.open;
+const origOpen = XMLHttpRequest.prototype.open;
+const origSend = XMLHttpRequest.prototype.send;
+const origSetRequestHeader = XMLHttpRequest.prototype.setRequestHeader;
 
 XMLHttpRequest.prototype.open = function (method, url, ...rest) {
+    const u = typeof url === "string" ? url : (url instanceof URL ? url.href : String(url || ""));
+    this.__kkphim = { method, url: u, rest, headers: [] };
+    return origOpen.call(this, method, url, ...rest);
+};
 
-    const u = typeof url === "string" ? url : "";
-    if (u.includes(".m3u8")) {
-        console.log("XHR playlist:", u);
+XMLHttpRequest.prototype.setRequestHeader = function (name, value) {
+    if (this.__kkphim && Array.isArray(this.__kkphim.headers)) {
+        this.__kkphim.headers.push([name, value]);
+    }
+    return origSetRequestHeader.call(this, name, value);
+};
+
+XMLHttpRequest.prototype.send = function (body) {
+    const info = this.__kkphim;
+    const url = info && info.url ? info.url : "";
+
+    if (url.includes(".m3u8") && !url.startsWith("blob:") && !this.__kkphimPatched) {
+        const xhr = this;
+        const rt = xhr.responseType;
+        const timeout = xhr.timeout;
+        const withCreds = xhr.withCredentials;
+        this.__kkphimPatched = true;
+
+        (async () => {
+            try {
+                console.log("XHR playlist:", url);
+                const newUrl = await processPlaylist(url);
+                origOpen.call(xhr, info.method || "GET", newUrl, ...(info.rest && info.rest.length ? info.rest : [true]));
+                try { xhr.responseType = rt; } catch {}
+                try { xhr.timeout = timeout; } catch {}
+                try { xhr.withCredentials = withCreds; } catch {}
+                for (const [k, v] of (info.headers || [])) {
+                    try { origSetRequestHeader.call(xhr, k, v); } catch {}
+                }
+                origSend.call(xhr, body);
+            } catch (e) {
+                console.error("XHR playlist patch failed:", e);
+                try { origSend.call(xhr, body); } catch (err) { console.error(err); }
+            }
+        })();
+
+        return;
     }
 
-    return open.call(this, method, url, ...rest);
-
+    return origSend.call(this, body);
 };
 
 
