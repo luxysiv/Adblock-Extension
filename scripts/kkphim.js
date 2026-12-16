@@ -31,11 +31,45 @@ async function processPlaylist(url) {
 
     });
 
-    // remove convertv7
-    text = text.replace(/\/convertv7\//g, "/");
+    // normalize ad/movie segment URLs and clean playlist artifacts
+    {
+        const lines = text.replace(/\r\n/g, "\n").split("\n");
+        const isAdSegment = (line) => {
+            const s = line.trim();
+            if (!s || s.startsWith("#")) return false;
+            // Ad segments observed as orphan/odd segments (e.g. /v10/<hash>/segment_0001.ts)
+            // Movie segments may use convertvN/ prefix and must be kept (prefix stripped below).
+            return /(^|\/)v\d+\/[a-f0-9]{16,}\/segment_\d+\.ts(\?|$)/i.test(s) || /(^|\/)segment_\d+\.ts(\?|$)/i.test(s);
+        };
 
-    // remove ads segments
-    text = text.replace(/https:\/\/.*\/v7\/.*\.ts/g, "");
+        const cleaned = [];
+        for (let i = 0; i < lines.length; i++) {
+            let line = lines[i];
+            const trimmed = line.trim();
+
+            // drop discontinuity/key markers (user requested cleanup)
+            if (trimmed === "#EXT-X-DISCONTINUITY" || /^#EXT-X-KEY:METHOD=NONE/i.test(trimmed)) {
+                continue;
+            }
+
+            // skip ad segment + its preceding EXTINF (and nearby markers already handled)
+            if (isAdSegment(trimmed)) {
+                while (cleaned.length && /^#EXTINF:/i.test(cleaned[cleaned.length - 1].trim())) {
+                    cleaned.pop();
+                }
+                continue;
+            }
+
+            // keep movie segments but strip convertvN/ folder
+            if (trimmed && !trimmed.startsWith("#")) {
+                line = line.replace(/\/convertv\d+\//gi, "/");
+            }
+
+            cleaned.push(line);
+        }
+
+        text = cleaned.join("\n");
+    }
 
     // nếu là master playlist
     if (text.includes("#EXT-X-STREAM-INF")) {
