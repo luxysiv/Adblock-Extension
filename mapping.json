@@ -1,37 +1,10 @@
 {
   "xhamster": "xhamster.js",
-  "phimmoichill": "phimmoichill.js",
   "phimnhanh": "phimnhanh.js",
   "truyenxxx": "truyensex.js",
   "player.phimapi.com": "kkphim.js",
   "animevietsub": "animevietsub.js",
-  "tvphim": "tvphim.js",
   "anime": "anime.js",
-  "khandaia": "khandaia.js",
-  "nettruyenvi" : "nettruyenvi.js",
   "truyenfull": "truyenfull.js",
-  "hhpanda": "hhpanda.js",
-  "nangcuc": "nangcuc.js",
-  "hhchina": "hhchina.js",
-  "tv3dhay": "tv3dhay.js",
-  "phimnhua": "phimnhua.js",
-  "vietsubtv": "vietsubtv.js",
-  "hoathinh3d": {
-    "domains": [
-      "hh3d",
-      "hhtq",
-      "hhninja",
-      "phimhoathinh3d"
-    ],
-    "script": "hh3d.js"
-  },
-  "xembongdalau": {
-    "domains": [
-      "thapcam",
-      "vebo",
-      "90phut",
-      "xoilac",
-      "banhkhuc"],
-    "script": "xembongdalau.js"
-  }
+  "phimnhua": "phimnhua.js"
 }

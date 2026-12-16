@@ -1,6 +1,9 @@
 name: Sync rules from Ghostery
 
 on:
+  push:
+    branches:
+      - main
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
@@ -150,7 +153,7 @@ jobs:
           git push
 
       - name: Build CRX package
-        if: steps.check.outputs.skip != 'true' && (steps.changes.outputs.changed == 'true' || inputs.force == true)
+        if: (steps.check.outputs.skip != 'true' && (steps.changes.outputs.changed == 'true' || inputs.force == true)) || github.event_name == 'push' || inputs.force == true
         env:
           EXTENSION_PRIVATE_KEY: ${{ secrets.EXTENSION_PRIVATE_KEY }}
         run: |
@@ -172,7 +175,7 @@ jobs:
           ls -lh dist/
 
       - name: Publish single GitHub release (.crx only)
-        if: steps.check.outputs.skip != 'true' && (steps.changes.outputs.changed == 'true' || inputs.force == true)
+        if: (steps.check.outputs.skip != 'true' && (steps.changes.outputs.changed == 'true' || inputs.force == true)) || github.event_name == 'push' || inputs.force == true
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.ghostery.outputs.tag }}
@@ -211,5 +214,5 @@ jobs:
             --latest
 
       - name: Nothing to do
-        if: steps.check.outputs.skip == 'true'
+        if: steps.check.outputs.skip == 'true' && github.event_name != 'push' && inputs.force != true
         run: echo "No new Ghostery release. Skipping."

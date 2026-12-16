@@ -1,5 +1,5 @@
 (function () {
-    const includedKeywords = ['phimmoi.', 'ohaytv', 'motchill', 'motchiill', 'vietsubtv'];
+    const includedKeywords = ['ohaytv', 'motchiill'];
     const currentDomain = window.location.hostname;
 
     if (!includedKeywords.some(keyword => currentDomain.includes(keyword))) {
